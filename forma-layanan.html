@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layanan & Proses | FORMA Studio</title>
+  <meta name="description" content="FORMA Studio — Layanan Architecture, Interior Design, Hospitality Design dan proses kolaborasi kami.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --bg-soft: #efebe3;
+      --bg-card: #ffffff;
+      --text: #1c1917;
+      --text-soft: #3d3835;
+      --muted: #7a736c;
+      --accent: #b85c38;
+      --accent-hover: #9a4a2c;
+      --accent-soft: #d4a07a;
+      --border: rgba(28, 25, 23, 0.09);
+      --border-strong: rgba(28, 25, 23, 0.14);
+      --shadow: 0 12px 40px rgba(28, 25, 23, 0.06);
+      --transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    img { max-width: 100%; display: block; object-fit: cover; }
+    .container { width: min(1180px, 92%); margin-inline: auto; }
+
+    /* NAV */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.4rem 0;
+      background: rgba(247, 244, 239, 0.95);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      color: var(--text);
+    }
+    .logo span { color: var(--accent); }
+    .nav-links {
+      display: flex; gap: 2.4rem; list-style: none; align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-cta {
+      border: 1px solid var(--accent);
+      padding: 0.5rem 1.3rem;
+      color: var(--accent) !important;
+      transition: all var(--transition);
+    }
+    .nav-cta:hover {
+      background: var(--accent);
+      color: #fff !important;
+    }
+    .menu-btn {
+      display: none; background: none; border: none; cursor: pointer;
+      width: 26px; height: 18px; position: relative; z-index: 110;
+    }
+    .menu-btn span {
+      display: block; width: 100%; height: 1.5px; background: var(--text);
+      position: absolute; left: 0; transition: 0.3s;
+    }
+    .menu-btn span:nth-child(1) { top: 0; }
+    .menu-btn span:nth-child(2) { top: 8px; }
+    .menu-btn span:nth-child(3) { top: 16px; }
+    .menu-btn.active span:nth-child(1) { transform: rotate(45deg); top: 8px; }
+    .menu-btn.active span:nth-child(2) { opacity: 0; }
+    .menu-btn.active span:nth-child(3) { transform: rotate(-45deg); top: 8px; }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 9rem 0 4rem;
+      text-align: center;
+      background: var(--bg-soft);
+    }
+    .page-hero .sec-eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.8rem;
+    }
+    .page-hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      color: var(--text); margin-bottom: 1rem;
+    }
+    .page-hero p {
+      font-size: 1rem; color: var(--muted); max-width: 480px;
+      margin: 0 auto; font-weight: 300;
+    }
+
+    /* SECTIONS */
+    section { padding: 5.5rem 0; }
+    .sec-head {
+      text-align: center; margin-bottom: 3.2rem;
+    }
+    .sec-eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.8rem;
+    }
+    .sec-title {
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      color: var(--text); margin-bottom: 0.9rem;
+    }
+    .sec-desc {
+      font-size: 0.95rem; color: var(--muted); max-width: 480px;
+      margin: 0 auto; font-weight: 300;
+    }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem;
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(28,25,23,0.12);
+    }
+    .service-img {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+    .service-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-card:hover .service-img img {
+      transform: scale(1.08);
+    }
+    .service-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,25,23,0.45) 0%, transparent 60%);
+    }
+    .service-num-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      width: 42px;
+      height: 42px;
+      background: rgba(247,244,239,0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--accent);
+      border: 1px solid rgba(184,92,56,0.25);
+    }
+    .service-body {
+      padding: 1.8rem 1.6rem 2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-title {
+      font-size: 1.4rem; color: var(--text); margin-bottom: 0.7rem;
+    }
+    .service-desc {
+      font-size: 0.9rem; color: var(--muted); font-weight: 300; line-height: 1.7;
+      margin-bottom: 1.4rem;
+      flex: 1;
+    }
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .service-tags span {
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(184,92,56,0.08);
+      padding: 0.3rem 0.7rem;
+      border: 1px solid rgba(184,92,56,0.15);
+    }
+
+    /* PROCESS */
+    .process { background: var(--bg-soft); }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+    }
+    .step {
+      text-align: center;
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all var(--transition);
+      box-shadow: var(--shadow);
+    }
+    .step:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(28,25,23,0.1);
+      border-color: var(--accent);
+    }
+    .step-img {
+      position: relative;
+      height: 160px;
+      overflow: hidden;
+    }
+    .step-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .step:hover .step-img img {
+      transform: scale(1.08);
+    }
+    .step-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,25,23,0.35) 0%, transparent 55%);
+    }
+    .step-num {
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--accent);
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(28,25,23,0.08);
+    }
+    .step-body {
+      padding: 2rem 1.2rem 1.6rem;
+    }
+    .step-title {
+      font-size: 1.15rem; color: var(--text); margin-bottom: 0.5rem;
+    }
+    .step-desc {
+      font-size: 0.85rem; color: var(--muted); font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* CTA */
+    .cta {
+      position: relative; padding: 6rem 0; text-align: center; overflow: hidden;
+    }
+    .cta-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&q=80') center/cover no-repeat;
+    }
+    .cta-overlay {
+      position: absolute; inset: 0;
+      background: rgba(28,25,23,0.78);
+    }
+    .cta-content { position: relative; z-index: 2; }
+    .cta .sec-eyebrow { color: var(--accent-soft); }
+    .cta .sec-title { color: #f7f4ef; margin-bottom: 1rem; }
+    .cta .sec-desc { color: rgba(247,244,239,0.75); margin-bottom: 2rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.95rem 2rem;
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      transition: all var(--transition); cursor: pointer; border: none;
+    }
+    .btn-solid {
+      background: var(--accent); color: #fff;
+    }
+    .btn-solid:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(184,92,56,0.28);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3.5rem 0 2rem;
+      background: var(--bg-soft);
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 2.5rem; margin-bottom: 2.8rem;
+    }
+    .footer-brand .logo { font-size: 1.35rem; margin-bottom: 0.8rem; }
+    .footer-brand p {
+      font-size: 0.85rem; color: var(--muted); font-weight: 300;
+      max-width: 260px; line-height: 1.7;
+    }
+    .footer-col h4 {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.55rem; }
+    .footer-col a {
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 1.6rem; border-top: 1px solid var(--border);
+      font-size: 0.75rem; color: var(--muted);
+    }
+    .socials { display: flex; gap: 0.8rem; }
+    .socials a {
+      width: 36px; height: 36px; border: 1px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); transition: all var(--transition);
+      background: var(--bg-card);
+    }
+    .socials a:hover { border-color: var(--accent); color: var(--accent); }
+    .socials svg { width: 15px; height: 15px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed; top: 0; right: -100%; width: 280px; height: 100vh;
+        background: var(--bg-card); flex-direction: column;
+        padding: 5rem 2rem 2rem; gap: 1.4rem;
+        transition: right 0.4s ease; border-left: 1px solid var(--border);
+        box-shadow: -8px 0 30px rgba(28,25,23,0.08);
+      }
+      .nav-links.open { right: 0; }
+      .menu-btn { display: block; }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 1.1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="forma-studio.html" class="logo">FOR<span>MA</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="forma-studio.html">Beranda</a></li>
+        <li><a href="forma-studio.html#projects">Proyek</a></li>
+        <li><a href="forma-studio.html#about">Tentang</a></li>
+        <li><a href="forma-layanan.html" class="active">Layanan</a></li>
+        <li><a href="forma-studio.html#contact" class="nav-cta">Hubungi</a></li>
+      </ul>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="sec-eyebrow">What We Do</p>
+      <h1>Layanan & Proses</h1>
+      <p>Dari konsep hingga eksekusi, kami mendampingi setiap tahap dengan perhatian yang sama.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">Our Services</p>
+        <h2 class="sec-title">Layanan Studio</h2>
+        <p class="sec-desc">Tiga fokus utama yang kami kerjakan dengan dedikasi penuh.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=85" alt="Architecture">
+            <div class="service-img-overlay"></div>
+            <span class="service-num-badge">01</span>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Architecture</h3>
+            <p class="service-desc">Perancangan bangunan residensial dan komersial yang responsif terhadap lokasi, iklim, dan kebutuhan fungsional.</p>
+            <div class="service-tags">
+              <span>Residensial</span>
+              <span>Komersial</span>
+              <span>Tropis</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=85" alt="Interior Design">
+            <div class="service-img-overlay"></div>
+            <span class="service-num-badge">02</span>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Interior Design</h3>
+            <p class="service-desc">Desain interior yang mengutamakan proporsi, material, pencahayaan, dan kenyamanan jangka panjang.</p>
+            <div class="service-tags">
+              <span>Material</span>
+              <span>Lighting</span>
+              <span>Furniture</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800&q=85" alt="Hospitality Design">
+            <div class="service-img-overlay"></div>
+            <span class="service-num-badge">03</span>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Hospitality Design</h3>
+            <p class="service-desc">Konsep ruang untuk hotel, restoran, dan F&B yang menciptakan pengalaman tak terlupakan bagi tamu.</p>
+            <div class="service-tags">
+              <span>Hotel</span>
+              <span>Restoran</span>
+              <span>F&B</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">How We Work</p>
+        <h2 class="sec-title">Proses Kolaborasi</h2>
+        <p class="sec-desc">Pendekatan yang terstruktur namun tetap fleksibel terhadap visi Anda.</p>
+      </div>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-img">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="Discovery">
+            <div class="step-img-overlay"></div>
+            <span class="step-num">01</span>
+          </div>
+          <div class="step-body">
+            <h3 class="step-title">Discovery</h3>
+            <p class="step-desc">Percakapan mendalam tentang gaya hidup, aspirasi, dan konteks lokasi.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-img">
+            <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&q=80" alt="Concept">
+            <div class="step-img-overlay"></div>
+            <span class="step-num">02</span>
+          </div>
+          <div class="step-body">
+            <h3 class="step-title">Concept</h3>
+            <p class="step-desc">Pengembangan konsep desain, moodboard, dan arah material awal.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-img">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80" alt="Design">
+            <div class="step-img-overlay"></div>
+            <span class="step-num">03</span>
+          </div>
+          <div class="step-body">
+            <h3 class="step-title">Design</h3>
+            <p class="step-desc">Gambar teknis, 3D visualization, dan spesifikasi detail material.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-img">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Realization">
+            <div class="step-img-overlay"></div>
+            <span class="step-num">04</span>
+          </div>
+          <div class="step-body">
+            <h3 class="step-title">Realization</h3>
+            <p class="step-desc">Pengawasan pelaksanaan hingga serah terima ruang yang siap dihuni.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cta-bg"></div>
+    <div class="cta-overlay"></div>
+    <div class="container cta-content">
+      <p class="sec-eyebrow">Start a Project</p>
+      <h2 class="sec-title">Mari ciptakan ruang<br>yang berarti</h2>
+      <p class="sec-desc">Ceritakan visi Anda. Kami siap mendengarkan dan merancang bersama.</p>
+      <a href="forma-studio.html#contact" class="btn btn-solid">Jadwalkan Diskusi</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="forma-studio.html" class="logo">FOR<span>MA</span></a>
+          <p>Architecture & Interior Design studio based in Bali. Creating timeless spaces across Indonesia.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="forma-studio.html">Beranda</a></li>
+            <li><a href="forma-studio.html#projects">Proyek</a></li>
+            <li><a href="forma-studio.html#about">Tentang</a></li>
+            <li><a href="forma-layanan.html">Layanan</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <ul>
+            <li><a href="#services">Architecture</a></li>
+            <li><a href="#services">Interior Design</a></li>
+            <li><a href="#services">Hospitality</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <ul>
+            <li><a href="#">Seminyak, Bali</a></li>
+            <li><a href="#">hello@formastudio.id</a></li>
+            <li><a href="#">+62 811-2233-4455</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 FORMA Studio. All rights reserved.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        menuBtn.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1510 @@
+k<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETHER Properties | Luxury Real Estate Portfolio</title>
+  <meta name="description" content="AETHER Properties — Portfolio properti mewah. Villa eksklusif, penthouse, dan residensi premium di Bali & Indonesia. Discover exceptional living.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0a0908;
+      --bg-card: #141210;
+      --bg-elevated: #1c1917;
+      --gold: #c9a227;
+      --gold-soft: #d4af37;
+      --gold-light: #e8d5a3;
+      --cream: #f5f0e6;
+      --text-main: #e7e5e4;
+      --text-muted: #a8a29e;
+      --border: rgba(201, 162, 39, 0.18);
+      --radius: 4px;
+      --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin-inline: auto;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.25rem 0;
+      transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(10, 9, 8, 0.92);
+      backdrop-filter: blur(16px);
+      padding: 0.85rem 0;
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.1;
+    }
+
+    .logo-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--gold-light);
+    }
+
+    .logo-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.4rem;
+      border: 1px solid var(--gold);
+      color: var(--gold-light) !important;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all var(--transition);
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--bg-deep) !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 28px;
+      height: 20px;
+      position: relative;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: var(--gold-light);
+      position: absolute;
+      left: 0;
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle span:nth-child(1) { top: 0; }
+    .menu-toggle span:nth-child(2) { top: 9px; }
+    .menu-toggle span:nth-child(3) { top: 18px; }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: rotate(45deg);
+      top: 9px;
+    }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg);
+      top: 9px;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1920&q=80') center/cover no-repeat;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+
+    .hero:hover .hero-bg {
+      transform: scale(1);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10, 9, 8, 0.55) 0%,
+        rgba(10, 9, 8, 0.35) 40%,
+        rgba(10, 9, 8, 0.75) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 1.5rem;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      line-height: 1.05;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.5s forwards;
+    }
+
+    .hero h1 span {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 1s 0.7s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s 0.9s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 2.2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201, 162, 39, 0.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(232, 213, 163, 0.4);
+      color: var(--cream);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      opacity: 0;
+      animation: fadeUp 1s 1.2s forwards;
+    }
+
+    .scroll-indicator span {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    /* ========== SECTION COMMON ========== */
+    section {
+      padding: 6.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* ========== FEATURED PROPERTIES ========== */
+    .properties {
+      background: var(--bg-deep);
+    }
+
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.8rem;
+    }
+
+    .property-card {
+      position: relative;
+      background: var(--bg-card);
+      overflow: hidden;
+      group: true;
+      transition: transform var(--transition);
+    }
+
+    .property-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .property-img {
+      position: relative;
+      height: 320px;
+      overflow: hidden;
+    }
+
+    .property-img img {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .property-card:hover .property-img img {
+      transform: scale(1.08);
+    }
+
+    .property-badge {
+      position: absolute;
+      top: 1.2rem;
+      left: 1.2rem;
+      background: rgba(10, 9, 8, 0.75);
+      backdrop-filter: blur(8px);
+      padding: 0.35rem 0.85rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+
+    .property-info {
+      padding: 1.6rem 1.5rem 1.8rem;
+    }
+
+    .property-location {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .property-name {
+      font-size: 1.45rem;
+      color: var(--cream);
+      margin-bottom: 0.7rem;
+      line-height: 1.25;
+    }
+
+    .property-meta {
+      display: flex;
+      gap: 1.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .property-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .property-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+      letter-spacing: 0.02em;
+    }
+
+    .property-price small {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.05em;
+      margin-left: 0.3rem;
+    }
+
+    /* ========== ABOUT ========== */
+    .about {
+      background: var(--bg-card);
+      position: relative;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-images {
+      position: relative;
+      height: 520px;
+    }
+
+    .about-img-main {
+      position: absolute;
+      width: 75%;
+      height: 420px;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+    }
+
+    .about-img-main img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .about-img-secondary {
+      position: absolute;
+      width: 55%;
+      height: 280px;
+      bottom: 0;
+      right: 0;
+      border: 8px solid var(--bg-card);
+      overflow: hidden;
+    }
+
+    .about-img-secondary img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .about-content .section-eyebrow {
+      text-align: left;
+    }
+
+    .about-content .section-title {
+      text-align: left;
+      margin-bottom: 1.3rem;
+    }
+
+    .about-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      line-height: 1.75;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ========== SERVICES ========== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      padding: 2.2rem 1.6rem;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      text-align: center;
+    }
+
+    .service-card:hover {
+      border-color: var(--border);
+      transform: translateY(-4px);
+      background: var(--bg-elevated);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      color: var(--gold);
+    }
+
+    .service-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .service-title {
+      font-size: 1.25rem;
+      color: var(--cream);
+      margin-bottom: 0.7rem;
+    }
+
+    .service-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    /* ========== TESTIMONIALS ========== */
+    .testimonials {
+      background: var(--bg-card);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+
+    .testimonial-card {
+      background: var(--bg-deep);
+      padding: 2.2rem 1.8rem;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .testimonial-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 1rem;
+      opacity: 0.6;
+    }
+
+    .testimonial-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+    }
+
+    .author-name {
+      font-size: 0.9rem;
+      color: var(--cream);
+      margin-bottom: 0.15rem;
+    }
+
+    .author-role {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ========== CTA ========== */
+    .cta {
+      position: relative;
+      padding: 7rem 0;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80') center/cover no-repeat;
+    }
+
+    .cta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 9, 8, 0.82);
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta .section-title {
+      margin-bottom: 1.2rem;
+    }
+
+    .cta .section-desc {
+      margin-bottom: 2.2rem;
+    }
+
+    /* ========== CONTACT ========== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 3.5rem;
+    }
+
+    .contact-info h3 {
+      font-size: 1.8rem;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 300;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .contact-item-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item-value {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color var(--transition);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23a8a29e' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border);
+      padding: 3.5rem 0 2rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo-main {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-top: 1rem;
+      line-height: 1.65;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-col a {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .footer-col a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .socials {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .socials a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: all var(--transition);
+    }
+
+    .socials a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .socials svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .property-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .testimonial-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .about-grid {
+        gap: 2.5rem;
+      }
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--bg-card);
+        flex-direction: column;
+        padding: 5rem 2rem 2rem;
+        gap: 1.5rem;
+        transition: right 0.4s ease;
+        border-left: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        right: 0;
+      }
+
+      .menu-toggle {
+        display: block;
+        z-index: 1001;
+      }
+
+      .property-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-images {
+        height: 380px;
+        order: -1;
+      }
+
+      .about-content .section-eyebrow,
+      .about-content .section-title {
+        text-align: center;
+      }
+
+      .about-stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1.2rem;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-main">AETHER</span>
+        <span class="logo-sub">Properties</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#properties">Properti</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#services">Layanan</a></li>
+        <li><a href="#testimonials">Testimoni</a></li>
+        <li><a href="#contact" class="nav-cta">Hubungi Kami</a></li>
+      </ul>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Luxury Real Estate Portfolio</p>
+      <h1>Discover <span>Exceptional</span><br>Living Spaces</h1>
+      <p class="hero-desc">Kurasi properti mewah terbaik di Bali dan Indonesia. Setiap residensi dipilih dengan standar highest exclusivity dan timeless design.</p>
+      <div class="hero-actions">
+        <a href="#properties" class="btn btn-primary">Jelajahi Properti</a>
+        <a href="#contact" class="btn btn-outline">Konsultasi Privat</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROPERTIES -->
+  <section class="properties" id="properties">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Featured Collection</p>
+        <h2 class="section-title">Residensi Terpilih</h2>
+        <p class="section-desc">Koleksi properti eksklusif yang merepresentasikan standar tertinggi dalam luxury living.</p>
+      </div>
+
+      <div class="property-grid">
+        <!-- Property 1 -->
+        <article class="property-card">
+          <div class="property-img">
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80" alt="Villa Oceanfront Canggu">
+            <span class="property-badge">Featured</span>
+          </div>
+          <div class="property-info">
+            <p class="property-location">Canggu, Bali</p>
+            <h3 class="property-name">Villa Oceanfront Canggu</h3>
+            <div class="property-meta">
+              <span>5 Bed</span>
+              <span>6 Bath</span>
+              <span>850 m²</span>
+            </div>
+            <p class="property-price">Rp 28.5 M<small>/ total</small></p>
+          </div>
+        </article>
+
+        <!-- Property 2 -->
+        <article class="property-card">
+          <div class="property-img">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80" alt="The Glass House Ubud">
+            <span class="property-badge">New Listing</span>
+          </div>
+          <div class="property-info">
+            <p class="property-location">Ubud, Bali</p>
+            <h3 class="property-name">The Glass House Ubud</h3>
+            <div class="property-meta">
+              <span>4 Bed</span>
+              <span>5 Bath</span>
+              <span>620 m²</span>
+            </div>
+            <p class="property-price">Rp 19.8 M<small>/ total</small></p>
+          </div>
+        </article>
+
+        <!-- Property 3 -->
+        <article class="property-card">
+          <div class="property-img">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Sky Penthouse Jakarta">
+            <span class="property-badge">Exclusive</span>
+          </div>
+          <div class="property-info">
+            <p class="property-location">SCBD, Jakarta</p>
+            <h3 class="property-name">Sky Penthouse SCBD</h3>
+            <div class="property-meta">
+              <span>3 Bed</span>
+              <span>4 Bath</span>
+              <span>380 m²</span>
+            </div>
+            <p class="property-price">Rp 45 M<small>/ total</small></p>
+          </div>
+        </article>
+
+        <!-- Property 4 -->
+        <article class="property-card">
+          <div class="property-img">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Cliffside Estate Uluwatu">
+            <span class="property-badge">Sold Out</span>
+          </div>
+          <div class="property-info">
+            <p class="property-location">Uluwatu, Bali</p>
+            <h3 class="property-name">Cliffside Estate Uluwatu</h3>
+            <div class="property-meta">
+              <span>6 Bed</span>
+              <span>7 Bath</span>
+              <span>1.200 m²</span>
+            </div>
+            <p class="property-price">Rp 67 M<small>/ total</small></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-images">
+          <div class="about-img-main">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" alt="Luxury Interior">
+          </div>
+          <div class="about-img-secondary">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=80" alt="Modern Living">
+          </div>
+        </div>
+        <div class="about-content">
+          <p class="section-eyebrow">About AETHER</p>
+          <h2 class="section-title">Curating the Finest Residences</h2>
+          <p class="about-text">
+            AETHER Properties bukan sekadar agen properti. Kami adalah kurator pengalaman hidup mewah. Setiap listing yang kami representasikan telah melalui proses seleksi ketat berdasarkan lokasi, arsitektur, kualitas material, dan potensi investasi jangka panjang.
+          </p>
+          <p class="about-text">
+            Dengan network eksklusif di Bali, Jakarta, dan destinasi premium Indonesia lainnya, kami menghubungkan klien discerning dengan residensi yang benar-benar exceptional.
+          </p>
+          <div class="about-stats">
+            <div>
+              <p class="stat-number">120+</p>
+              <p class="stat-label">Properti Terjual</p>
+            </div>
+            <div>
+              <p class="stat-number">18</p>
+              <p class="stat-label">Tahun Pengalaman</p>
+            </div>
+            <div>
+              <p class="stat-number">98%</p>
+              <p class="stat-label">Client Satisfaction</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Our Expertise</p>
+        <h2 class="section-title">Layanan Eksklusif</h2>
+        <p class="section-desc">Pendekatan personal dan diskrit untuk setiap kebutuhan properti Anda.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+            </svg>
+          </div>
+          <h3 class="service-title">Pembelian</h3>
+          <p class="service-desc">Akses private listing dan off-market properties yang tidak tersedia di pasaran umum.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="service-title">Penjualan</h3>
+          <p class="service-desc">Strategi marketing premium dengan network high-net-worth buyers global.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+            </svg>
+          </div>
+          <h3 class="service-title">Investasi</h3>
+          <p class="service-desc">Advisory untuk properti berpotensi capital appreciation tinggi & yield optimal.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <h3 class="service-title">Property Management</h3>
+          <p class="service-desc">Pengelolaan profesional full-service untuk villa & residence premium Anda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Client Stories</p>
+        <h2 class="section-title">Apa Kata Klien</h2>
+        <p class="section-desc">Kepercayaan dari mereka yang mencari lebih dari sekadar properti.</p>
+      </div>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">AETHER menemukan villa impian kami di Canggu yang bahkan belum listing secara publik. Prosesnya sangat diskrit dan profesional dari awal hingga serah terima.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AR</div>
+            <div>
+              <p class="author-name">Andre & Rina Wijaya</p>
+              <p class="author-role">Buyer — Villa Oceanfront</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Sebagai investor asing, saya membutuhkan partner yang mengerti regulasi dan market lokal. Tim AETHER memberikan insight yang sangat berharga dan hasil yang melebihi ekspektasi.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">JM</div>
+            <div>
+              <p class="author-name">James Mitchell</p>
+              <p class="author-role">Investor — Multiple Assets</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Penjualan penthouse kami di Jakarta selesai dalam waktu 3 minggu dengan harga di atas valuasi awal. Network dan strategi marketing mereka luar biasa.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SL</div>
+            <div>
+              <p class="author-name">Stephanie Lim</p>
+              <p class="author-role">Seller — Sky Penthouse</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cta-bg"></div>
+    <div class="cta-overlay"></div>
+    <div class="container cta-content">
+      <p class="section-eyebrow">Private Consultation</p>
+      <h2 class="section-title">Siap Menemukan Residensi Impian?</h2>
+      <p class="section-desc">Jadwalkan konsultasi privat dengan tim kami. Diskusi sepenuhnya confidential dan tanpa komitmen.</p>
+      <a href="#contact" class="btn btn-primary">Mulai Konsultasi</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3 class="serif">Mari Berdiskusi</h3>
+          <p>Ceritakan kebutuhan properti Anda. Tim kami akan merespons dalam 24 jam dengan opsi yang relevan.</p>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="contact-item-label">Lokasi</p>
+              <p class="contact-item-value">Jl. Petitenget No. 88, Seminyak<br>Bali 80361, Indonesia</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+            </div>
+            <div>
+              <p class="contact-item-label">Telepon / WhatsApp</p>
+              <p class="contact-item-value">+62 812-3456-7890</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+            </div>
+            <div>
+              <p class="contact-item-label">Email</p>
+              <p class="contact-item-value">hello@aetherproperties.id</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" name="name" required placeholder="Nama Anda">
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required placeholder="email@contoh.com">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nomor Telepon</label>
+                <input type="tel" name="phone" placeholder="+62 ...">
+              </div>
+              <div class="form-group">
+                <label>Jenis Inquiry</label>
+                <select name="inquiry">
+                  <option value="buy">Ingin Membeli</option>
+                  <option value="sell">Ingin Menjual</option>
+                  <option value="invest">Investasi</option>
+                  <option value="manage">Property Management</option>
+                  <option value="other">Lainnya</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Pesan</label>
+              <textarea name="message" placeholder="Ceritakan kebutuhan Anda..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-main">AETHER</span>
+            <span class="logo-sub">Properties</span>
+          </div>
+          <p>Kurator residensi mewah di Bali & Indonesia. Menyajikan properti exceptional untuk klien discerning.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#properties">Properti</a></li>
+            <li><a href="#about">Tentang Kami</a></li>
+            <li><a href="#services">Layanan</a></li>
+            <li><a href="#testimonials">Testimoni</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <ul>
+            <li><a href="#services">Pembelian</a></li>
+            <li><a href="#services">Penjualan</a></li>
+            <li><a href="#services">Investasi</a></li>
+            <li><a href="#services">Management</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Lokasi</h4>
+          <ul>
+            <li><a href="#">Seminyak, Bali</a></li>
+            <li><a href="#">Canggu, Bali</a></li>
+            <li><a href="#">Ubud, Bali</a></li>
+            <li><a href="#">Jakarta</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 AETHER Properties. All rights reserved.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zm.75 0a5.25 5.25 0 11-10.5 0 5.25 5.25 0 0110.5 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75h.008v.008h-.008V6.75zm2.25-3h-15A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V6a2.25 2.25 0 00-2.25-2.25z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.027-1.872 2.186-2.3.337-4.672.513-7.128.513-2.456 0-4.828-.176-7.128-.513C3.037 20.427 2.25 19.494 2.25 18.4v-4.25m18 0a48.25 48.25 0 00-18 0m18 0v-2.25a2.25 2.25 0 00-2.25-2.25H4.5A2.25 2.25 0 002.25 11.9v2.25m18 0a48.11 48.11 0 00-18 0" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+
+    // Close menu on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Form handler
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      const original = btn.textContent;
+      btn.textContent = 'Pesan Terkirim ✓';
+      btn.style.background = '#4a7c59';
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = '';
+        e.target.reset();
+      }, 2500);
+    }
+  </script>
+</body>
+</html>

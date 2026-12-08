@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurum Cigar Bali | Premium Cigar Experience</title>
+  <meta name="description" content="Aurum Cigar Bali — Toko cerutu premium di Bali. Koleksi Cuban, Dominican, Nicaraguan, dan Indonesian cigars. Pengalaman merokok cerutu yang mewah di Island of the Gods.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0a0908;
+      --bg-card: #141210;
+      --bg-elevated: #1c1917;
+      --gold: #c9a227;
+      --gold-soft: #d4af37;
+      --gold-light: #e8d5a3;
+      --cream: #f5f0e6;
+      --text-main: #e7e5e4;
+      --text-muted: #a8a29e;
+      --tobacco: #5c3a21;
+      --border: rgba(201, 162, 39, 0.18);
+      --radius: 4px;
+      --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin-inline: auto;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.25rem 0;
+      transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(10, 9, 8, 0.92);
+      backdrop-filter: blur(16px);
+      padding: 0.85rem 0;
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.1;
+    }
+
+    .logo-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .logo-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0.55rem 1.35rem;
+      transition: all var(--transition);
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 28px;
+      height: 20px;
+      position: relative;
+      z-index: 1001;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: var(--gold);
+      position: absolute;
+      left: 0;
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle span:nth-child(1) { top: 0; }
+    .menu-toggle span:nth-child(2) { top: 9px; }
+    .menu-toggle span:nth-child(3) { top: 18px; }
+
+    .menu-toggle.active span:nth-child(1) {
+      top: 9px;
+      transform: rotate(45deg);
+    }
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.active span:nth-child(3) {
+      top: 9px;
+      transform: rotate(-45deg);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(10, 9, 8, 0.75) 0%, rgba(10, 9, 8, 0.55) 40%, rgba(10, 9, 8, 0.8) 100%),
+        url('https://images.unsplash.com/photo-1606159068539-43f36b99d1b5?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(201, 162, 39, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      padding-top: 4rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      line-height: 1.08;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-soft);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg-deep);
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201, 162, 39, 0.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      color: var(--gold-light);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(201, 162, 39, 0.08);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(0.7); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ========== SECTION COMMON ========== */
+    section {
+      padding: 7rem 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      color: var(--cream);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 300;
+    }
+
+    /* ========== ABOUT ========== */
+    .about {
+      background: var(--bg-deep);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.85) contrast(1.05);
+    }
+
+    .about-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: rgba(10, 9, 8, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.9rem 1.3rem;
+      border: 1px solid var(--border);
+    }
+
+    .about-badge strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .about-badge span {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .about-content h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-item span {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ========== COLLECTIONS ========== */
+    .collections {
+      background: linear-gradient(180deg, var(--bg-deep) 0%, #0f0d0b 100%);
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .collection-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all var(--transition);
+      group: true;
+    }
+
+    .collection-card:hover {
+      border-color: rgba(201, 162, 39, 0.4);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .collection-img {
+      aspect-ratio: 1/1.15;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .collection-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .collection-card:hover .collection-img img {
+      transform: scale(1.06);
+    }
+
+    .collection-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 9, 8, 0.7) 0%, transparent 50%);
+    }
+
+    .collection-tag {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 2;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: rgba(10, 9, 8, 0.75);
+      color: var(--gold);
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+    }
+
+    .collection-body {
+      padding: 1.5rem 1.4rem 1.6rem;
+    }
+
+    .collection-body h3 {
+      font-size: 1.45rem;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+
+    .collection-origin {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .collection-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.65;
+      margin-bottom: 1.2rem;
+    }
+
+    .collection-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .collection-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--gold-soft);
+    }
+
+    .collection-link {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .collection-card:hover .collection-link {
+      color: var(--gold);
+    }
+
+    /* ========== EXPERIENCE ========== */
+    .experience {
+      background: var(--bg-deep);
+      overflow: hidden;
+    }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .exp-content h2 {
+      font-size: clamp(2rem, 3.5vw, 2.9rem);
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .exp-content > p {
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .exp-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .exp-feature {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .exp-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    .exp-feature h4 {
+      font-size: 1.15rem;
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-feature p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .exp-visual {
+      position: relative;
+    }
+
+    .exp-img-main {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .exp-img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .exp-img-float {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -2rem;
+      width: 55%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .exp-img-float img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ========== TESTIMONIAL / QUOTE ========== */
+    .quote-section {
+      background: linear-gradient(135deg, #120f0c 0%, #1a1510 100%);
+      padding: 6rem 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quote-section blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-style: italic;
+      color: var(--cream);
+      max-width: 780px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.45;
+    }
+
+    .quote-section cite {
+      font-style: normal;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ========== LOCATION / CONTACT ========== */
+    .contact {
+      background: var(--bg-deep);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--cream);
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-info > p {
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1.1rem;
+      align-items: flex-start;
+    }
+
+    .contact-item-icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+      font-size: 0.95rem;
+    }
+
+    .contact-item h4 {
+      font-size: 0.95rem;
+      color: var(--cream);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item p, .contact-item a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .contact-item a:hover {
+      color: var(--gold);
+    }
+
+    .contact-form-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+    }
+
+    .contact-form-wrap h3 {
+      font-size: 1.5rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-form-wrap > p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.85rem 1rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color var(--transition);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #080706;
+      border-top: 1px solid var(--border);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .footer-brand .logo-main {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-top: 1rem;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .footer-col a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .footer-social a {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-social a:hover {
+      color: var(--gold);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 980px) {
+      .nav-links, .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 9, 8, 0.98);
+        z-index: 999;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+      }
+
+      .nav-links.mobile-open a {
+        font-size: 1.1rem;
+      }
+
+      .about-grid,
+      .exp-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-image {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      .collection-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+
+      .exp-img-float {
+        left: -1rem;
+        bottom: -1rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding: 5rem 0;
+      }
+
+      .collection-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-stats {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .contact-form-wrap {
+        padding: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-main">Aurum</span>
+        <span class="logo-sub">Cigar · Bali</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#koleksi">Koleksi</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#pengalaman">Pengalaman</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+
+      <a href="#kontak" class="nav-cta">Reservasi</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Premium Cigar House</div>
+        <h1>Keunggulan Cerutu<br><em>di Hati Bali</em></h1>
+        <p class="hero-desc">
+          Aurum Cigar menghadirkan koleksi cerutu dunia pilihan dan pengalaman merokok yang tenang, elegan, serta penuh karakter — di tengah keindahan Island of the Gods.
+        </p>
+        <div class="hero-actions">
+          <a href="#koleksi" class="btn btn-primary">Jelajahi Koleksi</a>
+          <a href="#pengalaman" class="btn btn-outline">Pengalaman Lounge</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="tentang">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1611652660708-d3e8b0e0f0f0?q=80&w=900&auto=format&fit=crop" alt="Premium Cigar Selection" onerror="this.src='https://images.unsplash.com/photo-1606159068539-43f36b99d1b5?q=80&w=900&auto=format&fit=crop'">
+          <div class="about-badge">
+            <strong>Est. 2022</strong>
+            <span>Bali, Indonesia</span>
+          </div>
+        </div>
+        <div class="about-content">
+          <p class="section-eyebrow" style="text-align:left; margin-bottom:0.8rem;">Tentang Kami</p>
+          <h2>Lebih dari Sekadar Toko Cerutu</h2>
+          <p>
+            Aurum Cigar Bali lahir dari kecintaan mendalam terhadap seni merokok cerutu yang lambat, penuh rasa, dan penuh cerita. Kami menyeleksi setiap batang dengan ketat — dari Havana klasik hingga blend Indonesia yang khas.
+          </p>
+          <p>
+            Di tengah hiruk-pikuk Bali, kami menawarkan ruang tenang di mana waktu melambat. Setiap kunjungan adalah undangan untuk menikmati momen, percakapan yang bermakna, dan aroma tembakau terbaik dunia.
+          </p>
+          <div class="about-stats">
+            <div class="stat-item">
+              <strong>120+</strong>
+              <span>Varian Cerutu</span>
+            </div>
+            <div class="stat-item">
+              <strong>15+</strong>
+              <span>Negara Asal</span>
+            </div>
+            <div class="stat-item">
+              <strong>4.9</strong>
+              <span>Rating Tamu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section class="collections" id="koleksi">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Koleksi Pilihan</p>
+        <h2>Cerutu untuk Setiap Momen</h2>
+        <p>Dari robusto klasik hingga limited edition yang langka. Setiap batang dipilih untuk memberikan pengalaman merokok yang istimewa.</p>
+      </div>
+
+      <div class="collection-grid">
+        <!-- Card 1 -->
+        <article class="collection-card">
+          <div class="collection-img">
+            <span class="collection-tag">Signature</span>
+            <img src="https://images.unsplash.com/photo-1594737625785-c668defcf4d0?q=80&w=700&auto=format&fit=crop" alt="Cuban Classic" onerror="this.src='https://images.unsplash.com/photo-1606159068539-43f36b99d1b5?q=80&w=700&auto=format&fit=crop'">
+          </div>
+          <div class="collection-body">
+            <h3>Cuban Heritage</h3>
+            <p class="collection-origin">Kuba · Habano</p>
+            <p>Koleksi cerutu Kuba autentik dengan karakter earthy, cedar, dan cream yang legendaris. Ideal untuk sesi panjang yang tenang.</p>
+            <div class="collection-meta">
+              <span class="collection-price">Mulai Rp 850rb</span>
+              <a href="#kontak" class="collection-link">Tanya →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="collection-card">
+          <div class="collection-img">
+            <span class="collection-tag">Local Pride</span>
+            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=700&auto=format&fit=crop" alt="Indonesian Blend" onerror="this.src='https://images.unsplash.com/photo-1606159068539-43f36b99d1b5?q=80&w=700&auto=format&fit=crop'">
+          </div>
+          <div class="collection-body">
+            <h3>Bali & Java Blend</h3>
+            <p class="collection-origin">Indonesia · Havana Seed</p>
+            <p>Hand-rolled dari tembakau pilihan Jawa Timur. Aroma sweet spice, nutty, dan finish yang halus — cocok dengan iklim tropis.</p>
+            <div class="collection-meta">
+              <span class="collection-price">Mulai Rp 185rb</span>
+              <a href="#kontak" class="collection-link">Tanya →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="collection-card">
+          <div class="collection-img">
+            <span class="collection-tag">Full Body</span>
+            <img src="https://images.unsplash.com/photo-1611652660708-d3e8b0e0f0f0?q=80&w=700&auto=format&fit=crop" alt="Nicaraguan Power" onerror="this.src='https://images.unsplash.com/photo-1606159068539-43f36b99d1b5?q=80&w=700&auto=format&fit=crop'">
+          </div>
+          <div class="collection-body">
+            <h3>Nicaraguan Power</h3>
+            <p class="collection-origin">Nikaragua · Maduro</p>
+            <p>Kekuatan penuh dengan note dark chocolate, espresso, dan pepper. Untuk mereka yang mencari intensitas dan karakter kuat.</p>
+            <div class="collection-meta">
+              <span class="collection-price">Mulai Rp 420rb</span>
+              <a href="#kontak" class="collection-link">Tanya →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="collection-card">
+          <div class="collection-img">
+            <span class="collection-tag">Limited</span>
+            <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?q=80&w=700&auto=format&fit=crop" alt="Dominican Reserve" onerror="this.src='https://images.unsplash.com/photo-1606159068539-43f36b99d1b5?q=80&w=700&auto=format&fit=crop'">
+          </div>
+          <div class="collection-body">
+            <h3>Dominican Reserve</h3>
+            <p class="collection-origin">Republik Dominika</p>
+            <p>Keseimbangan sempurna antara cream, almond, dan subtle spice. Sangat elegan untuk after-dinner atau momen spesial.</p>
+            <div class="collection-meta">
+              <span class="collection-price">Mulai Rp 380rb</span>
+              <a href="#kontak" class="collection-link">Tanya →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="collection-card">
+          <div class="collection-img">
+            <span class="collection-tag">Boutique</span>
+            <img src="https://images.unsplash.com/photo-1606159068539-43f36b99d1b5?q=80&w=700&auto=format&fit=crop" alt="House Selection">
+          </div>
+          <div class="collection-body">
+            <h3>Aurum House</h3>
+            <p class="collection-origin">Exclusive Blend</p>
+            <p>Blend eksklusif kami yang diracik khusus. Medium body dengan karakter unik yang hanya bisa ditemukan di Aurum.</p>
+            <div class="collection-meta">
+              <span class="collection-price">Mulai Rp 275rb</span>
+              <a href="#kontak" class="collection-link">Tanya →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="collection-card">
+          <div class="collection-img">
+            <span class="collection-tag">Rare</span>
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?q=80&w=700&auto=format&fit=crop" alt="Aged Collection" onerror="this.src='https://images.unsplash.com/photo-1606159068539-43f36b99d1b5?q=80&w=700&auto=format&fit=crop'">
+          </div>
+          <div class="collection-body">
+            <h3>Aged & Rare</h3>
+            <p class="collection-origin">Limited Releases</p>
+            <p>Cerutu yang telah di-age bertahun-tahun dan limited edition dari produsen ternama. Untuk kolektor sejati.</p>
+            <div class="collection-meta">
+              <span class="collection-price">On Request</span>
+              <a href="#kontak" class="collection-link">Tanya →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience" id="pengalaman">
+    <div class="container">
+      <div class="exp-grid">
+        <div class="exp-content">
+          <p class="section-eyebrow" style="text-align:left;">Pengalaman</p>
+          <h2>Lebih dari Sekadar Membeli Cerutu</h2>
+          <p>
+            Di Aurum, kami percaya bahwa cerutu terbaik dinikmati di suasana yang tepat. Lounge kami dirancang untuk menjadi tempat istirahat yang tenang, di mana Anda bisa merasakan setiap nuance rasa dengan nyaman.
+          </p>
+          <div class="exp-features">
+            <div class="exp-feature">
+              <div class="exp-icon">◆</div>
+              <div>
+                <h4>Private Lounge</h4>
+                <p>Ruang ber-AC dengan humidor walk-in, seating nyaman, dan suasana soft lighting untuk sesi yang panjang.</p>
+              </div>
+            </div>
+            <div class="exp-feature">
+              <div class="exp-icon">◆</div>
+              <div>
+                <h4>Pairing Experience</h4>
+                <p>Rekomendasi pairing dengan kopi specialty, whiskey, rum, atau teh premium sesuai profil cerutu yang dipilih.</p>
+              </div>
+            </div>
+            <div class="exp-feature">
+              <div class="exp-icon">◆</div>
+              <div>
+                <h4>Guidance & Curation</h4>
+                <p>Tim kami siap membantu memilih cerutu yang tepat berdasarkan preferensi rasa, durasi, dan momen Anda.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="exp-visual">
+          <div class="exp-img-main">
+            <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?q=80&w=800&auto=format&fit=crop" alt="Cigar Lounge" onerror="this.src='https://images.unsplash.com/photo-1606159068539-43f36b99d1b5?q=80&w=800&auto=format&fit=crop'">
+          </div>
+          <div class="exp-img-float">
+            <img src="https://images.unsplash.com/photo-1606159068539-43f36b99d1b5?q=80&w=500&auto=format&fit=crop" alt="Cigar Detail">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-section">
+    <div class="container">
+      <blockquote>
+        “Cerutu yang baik tidak hanya soal rasa — ia tentang memperlambat waktu, menghargai momen, dan hadir sepenuhnya.”
+      </blockquote>
+      <cite>— Aurum Cigar Bali</cite>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="kontak">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="section-eyebrow" style="text-align:left;">Kunjungi Kami</p>
+          <h2>Temukan Aurum di Bali</h2>
+          <p>
+            Kami menunggu kedatangan Anda. Baik untuk membeli koleksi, mencoba di lounge, atau sekadar bertanya tentang cerutu favorit Anda.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div>
+                <h4>Alamat</h4>
+                <p>Jl. Raya Seminyak No. 88<br>Seminyak, Badung, Bali 80361</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🕐</div>
+              <div>
+                <h4>Jam Operasional</h4>
+                <p>Setiap hari · 11.00 – 22.00 WITA</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📱</div>
+              <div>
+                <h4>WhatsApp / Telepon</h4>
+                <p><a href="https://wa.me/6281234567890">+62 812-3456-7890</a></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">✉️</div>
+              <div>
+                <h4>Email</h4>
+                <p><a href="mailto:hello@aurumcigar.bali">hello@aurumcigar.bali</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <h3>Kirim Pesan</h3>
+          <p>Tanya stok, reservasi lounge, atau minta rekomendasi cerutu.</p>
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Nama</label>
+                <input type="text" id="name" name="name" required placeholder="Nama lengkap">
+              </div>
+              <div class="form-group">
+                <label for="phone">WhatsApp</label>
+                <input type="tel" id="phone" name="phone" required placeholder="+62 ...">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="interest">Minat</label>
+              <select id="interest" name="interest">
+                <option value="koleksi">Tanya Koleksi / Stok</option>
+                <option value="lounge">Reservasi Lounge</option>
+                <option value="pairing">Pairing Experience</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Pesan</label>
+              <textarea id="message" name="message" placeholder="Ceritakan apa yang Anda cari..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-main">Aurum</span>
+            <span class="logo-sub">Cigar · Bali</span>
+          </div>
+          <p>Premium cigar house di Bali yang menghadirkan koleksi dunia dan pengalaman merokok yang tenang serta elegan.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#koleksi">Koleksi</a></li>
+            <li><a href="#tentang">Tentang Kami</a></li>
+            <li><a href="#pengalaman">Pengalaman</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Koleksi</h4>
+          <ul>
+            <li><a href="#koleksi">Cuban Heritage</a></li>
+            <li><a href="#koleksi">Bali & Java Blend</a></li>
+            <li><a href="#koleksi">Nicaraguan Power</a></li>
+            <li><a href="#koleksi">Aged & Rare</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hubungi</h4>
+          <ul>
+            <li><a href="https://wa.me/6281234567890">WhatsApp</a></li>
+            <li><a href="mailto:hello@aurumcigar.bali">Email</a></li>
+            <li><a href="#kontak">Lokasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Aurum Cigar Bali. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#">Instagram</a>
+          <a href="#">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('mobile-open');
+      document.body.style.overflow = navLinks.classList.contains('mobile-open') ? 'hidden' : '';
+    });
+
+    // Close menu on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('mobile-open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Form handler (demo)
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      alert(`Terima kasih, ${name}! Pesan Anda telah kami terima. Tim Aurum akan segera menghubungi Anda.`);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
