@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lensa Kita — Studio Fotografi Editorial & Abadi</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif Elegan) & Plus Jakarta Sans (Sans-Serif Bersih) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons untuk Ikon Minimalis & Modern -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Konfigurasi Tailwind Custom Palette (Earthy, Warm, No-Neon) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#121214',
+                            900: '#18181B',
+                            800: '#27272A',
+                            700: '#3F3F46',
+                        },
+                        cream: {
+                            50: '#FAF9F6',
+                            100: '#F5F3EE',
+                            200: '#E7E5E4',
+                            300: '#D6D3D1',
+                        },
+                        amber: {
+                            warm: '#B45309',
+                            soft: '#D97706',
+                            muted: '#92400E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utility untuk Transisi Halaman & Efek Visual */
+        body {
+            background-color: #18181B;
+            color: #FAF9F6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeInPage 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInPage {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Glassmorphism / Frosted Glass Lembut */
+        .glass-dark {
+            background: rgba(24, 24, 27, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(250, 249, 246, 0.12);
+        }
+
+        .glass-light {
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(24, 24, 27, 0.08);
+        }
+
+        /* Scrollbar Kustom Elegan */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #18181B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3F3F46;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B45309;
+        }
+
+        /* Masonry Grid Responsif untuk Galeri */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .masonry-grid { column-count: 2; }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid { column-count: 3; }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-warm selection:text-cream-50">
+
+    <!-- ==================== NAVIGASI UTAMA (STICKY GLASS) ==================== -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Studio -->
+                <button onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="w-10 h-10 rounded-full border border-cream-200/30 flex items-center justify-center bg-charcoal-800/80 group-hover:border-amber-soft transition-colors">
+                        <i data-lucide="aperture" class="w-5 h-5 text-amber-soft"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-semibold tracking-wide text-cream-50 block leading-none">Lensa Kita</span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-cream-300/80 block mt-1">Fine Art & Studio</span>
+                    </div>
+                </button>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-link text-sm font-medium tracking-wide text-amber-soft transition-colors hover:text-amber-soft py-2">Beranda</button>
+                    <button onclick="navigateTo('galeri')" data-nav="galeri" class="nav-link text-sm font-medium tracking-wide text-cream-200/80 transition-colors hover:text-amber-soft py-2">Galeri Portofolio</button>
+                    <button onclick="navigateTo('layanan')" data-nav="layanan" class="nav-link text-sm font-medium tracking-wide text-cream-200/80 transition-colors hover:text-amber-soft py-2">Layanan & Paket</button>
+                    <button onclick="navigateTo('tentang')" data-nav="tentang" class="nav-link text-sm font-medium tracking-wide text-cream-200/80 transition-colors hover:text-amber-soft py-2">Tentang Kami</button>
+                </nav>
+
+                <!-- CTA Booking Desktop & Tombol Hamburger Mobile -->
+                <div class="flex items-center gap-3">
+                    <button onclick="navigateTo('booking')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-warm hover:bg-amber-soft text-cream-50 text-sm font-medium transition-all shadow-lg shadow-charcoal-950/40">
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                        <span>Reservasi Sesi</span>
+                    </button>
+
+                    <!-- Tombol Mobile Menu -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-cream-100 hover:bg-charcoal-800 focus:outline-none" aria-label="Buka Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden glass-dark border-t border-cream-200/10 px-4 pt-3 pb-6 space-y-2">
+            <button onclick="navigateTo('beranda')" data-nav-mobile="beranda" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-amber-soft bg-charcoal-800/60">Beranda</button>
+            <button onclick="navigateTo('galeri')" data-nav-mobile="galeri" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-cream-200 hover:bg-charcoal-800/40">Galeri Portofolio</button>
+            <button onclick="navigateTo('layanan')" data-nav-mobile="layanan" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-cream-200 hover:bg-charcoal-800/40">Layanan & Paket</button>
+            <button onclick="navigateTo('tentang')" data-nav-mobile="tentang" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-cream-200 hover:bg-charcoal-800/40">Tentang Kami</button>
+            <div class="pt-2">
+                <button onclick="navigateTo('booking')" class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-amber-warm text-cream-50 font-medium">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    <span>Booking Sesi Foto</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA MULTI-HALAMAN ==================== -->
+    <main class="pt-20 min-h-screen">
+
+        <!-- ================================================================
+             HALAMAN 1: BERANDA (HOME)
+             ================================================================ -->
+        <section id="page-beranda" class="page-section active">
+            <!-- Hero Section Full-Screen dengan Latar Belakang Fotografi Studio -->
+            <div class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden">
+                <!-- Background Image -->
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=2000&q=80" 
+                     alt="Suasana Kamera dan Pencahayaan Studio Lensa Kita" 
+                     onerror="this.src='https://placehold.co/1920x1080/18181B/FAF9F6?text=Lensa+Kita+Studio'"
+                     class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000">
+                
+                <!-- Overlay Hangat & Gelap Berlapis -->
+                <div class="absolute inset-0 bg-gradient-to-b from-charcoal-950/80 via-charcoal-900/65 to-charcoal-900"></div>
+                <div class="absolute inset-0 bg-amber-muted/10 mix-blend-multiply"></div>
+
+                <!-- Konten Hero -->
+                <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-dark text-cream-200 text-xs uppercase tracking-[0.2em] mb-6">
+                        <span class="w-2 h-2 rounded-full bg-amber-soft"></span>
+                        <span>Studio Fotografi Editorial & Potret</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium text-cream-50 leading-[1.12] tracking-tight mb-6">
+                        Merangkai Cahaya,<br>
+                        <span class="italic font-normal text-cream-200">Mengabadikan Rasa yang Tak Lekang.</span>
+                    </h1>
+                    
+                    <p class="max-w-2xl mx-auto text-base sm:text-lg text-cream-200/90 font-light leading-relaxed mb-10">
+                        Di <strong class="font-medium text-cream-50">Lensa Kita</strong>, setiap bingkai adalah narasi sunyi tentang kehangatan manusia, keintiman momen, dan estetika visual yang jujur.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="navigateTo('booking')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-amber-warm hover:bg-amber-soft text-cream-50 font-medium text-sm tracking-wide transition-all flex items-center justify-center gap-2 shadow-xl shadow-charcoal-950/50">
+                            <span>Jadwalkan Sesi Anda</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="navigateTo('galeri')" class="w-full sm:w-auto px-8 py-4 rounded-full glass-dark hover:bg-cream-50/15 text-cream-50 font-medium text-sm tracking-wide transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="images" class="w-4 h-4 text-amber-soft"></i>
+                            <span>Jelajahi Portofolio</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian 2: Cuplikan Karya Unggulan (Latar Belakang Tekstur Hangat) -->
+            <div class="relative py-24 bg-cream-50 text-charcoal-900">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.25em] text-amber-warm font-semibold block mb-2">Kurasi Pilihan</span>
+                            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal-900">Karya Unggulan Kami</h2>
+                        </div>
+                        <p class="max-w-md text-sm sm:text-base text-charcoal-700 leading-relaxed">
+                            Perpaduan pencahayaan alami dan arahan artistik yang menonjolkan karakter autentik di setiap subjek.
+                        </p>
+                    </div>
+
+                    <!-- Grid 3 Karya Pilihan -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <div onclick="navigateTo('galeri')" class="group cursor-pointer rounded-2xl overflow-hidden bg-cream-100 shadow-sm hover:shadow-xl transition-all duration-500">
+                            <div class="relative h-96 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" 
+                                     alt="Kisah Pernikahan Intim" 
+                                     onerror="this.src='https://placehold.co/600x800/E7E5E4/18181B?text=Wedding+Editorial'"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/75 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-5 left-5 right-5 text-cream-50">
+                                    <span class="text-xs uppercase tracking-widest text-amber-soft font-medium">Wedding & Pre-Wedding</span>
+                                    <h3 class="font-serif text-2xl mt-1">Janji di Bawah Senja</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div onclick="navigateTo('galeri')" class="group cursor-pointer rounded-2xl overflow-hidden bg-cream-100 shadow-sm hover:shadow-xl transition-all duration-500 md:translate-y-6">
+                            <div class="relative h-96 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80" 
+                                     alt="Potret Studio Editorial" 
+                                     onerror="this.src='https://placehold.co/600x800/E7E5E4/18181B?text=Potret+Studio'"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/75 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-5 left-5 right-5 text-cream-50">
+                                    <span class="text-xs uppercase tracking-widest text-amber-soft font-medium">Potret Studio</span>
+                                    <h3 class="font-serif text-2xl mt-1">Monolog Cahaya Hangat</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div onclick="navigateTo('galeri')" class="group cursor-pointer rounded-2xl overflow-hidden bg-cream-100 shadow-sm hover:shadow-xl transition-all duration-500">
+                            <div class="relative h-96 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" 
+                                     alt="Fotografi Produk Komersial" 
+                                     onerror="this.src='https://placehold.co/600x800/E7E5E4/18181B?text=Produk+Komersial'"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/75 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-5 left-5 right-5 text-cream-50">
+                                    <span class="text-xs uppercase tracking-widest text-amber-soft font-medium">Produk & Komersial</span>
+                                    <h3 class="font-serif text-2xl mt-1">Estetika Detail Kriya</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-16 text-center">
+                        <button onclick="navigateTo('galeri')" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-charcoal-900 text-charcoal-900 hover:bg-charcoal-900 hover:text-cream-50 text-sm font-medium transition-colors">
+                            <span>Lihat Seluruh Galeri</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian 3: Testimoni Klien dengan Latar Belakang Foto & Frosted Glass -->
+            <div class="relative py-24 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1920&q=80" 
+                     alt="Latar Belakang Ruang Studio" 
+                     onerror="this.src='https://placehold.co/1920x1080/18181B/FAF9F6?text=Studio+Atmosphere'"
+                     class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-charcoal-950/80"></div>
+
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-16">
+                        <span class="text-xs uppercase tracking-[0.25em] text-amber-soft font-semibold block mb-2">Cerita Klien</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl text-cream-50">Kesan di Balik Setiap Bidikan</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Testimoni 1 -->
+                        <div class="glass-dark p-8 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <div class="flex gap-1 text-amber-soft mb-4">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif italic text-xl text-cream-100 leading-relaxed mb-6">
+                                    "Tim Lensa Kita membuat kami yang awalnya kaku di depan kamera menjadi sangat rileks. Hasil foto pre-wedding kami terasa seperti potongan film klasik yang hangat."
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3 pt-4 border-t border-cream-200/10">
+                                <div class="w-10 h-10 rounded-full bg-amber-warm/30 border border-amber-soft/50 flex items-center justify-center font-serif font-semibold text-cream-50">AN</div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-cream-50">Ardi & Nadya</h4>
+                                    <span class="text-xs text-cream-300/70">Sesi Pre-Wedding Outdoor</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimoni 2 -->
+                        <div class="glass-dark p-8 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <div class="flex gap-1 text-amber-soft mb-4">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif italic text-xl text-cream-100 leading-relaxed mb-6">
+                                    "Pencahayaan studio mereka luar biasa detail. Katalog keramik artisan kami terlihat jauh lebih berkelas dan meningkatkan konversi penjualan secara signifikan."
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3 pt-4 border-t border-cream-200/10">
+                                <div class="w-10 h-10 rounded-full bg-amber-warm/30 border border-amber-soft/50 flex items-center justify-center font-serif font-semibold text-cream-50">KS</div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-cream-50">Klara Santoso</h4>
+                                    <span class="text-xs text-cream-300/70">Pendiri TanahLiat Studio</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimoni 3 -->
+                        <div class="glass-dark p-8 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <div class="flex gap-1 text-amber-soft mb-4">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif italic text-xl text-cream-100 leading-relaxed mb-6">
+                                    "Sesi foto wisuda keluarga terasa sangat akrab dan penuh tawa. Studio sangat nyaman, bersih, dan pengarah gayanya sangat sabar membantu orang tua kami."
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3 pt-4 border-t border-cream-200/10">
+                                <div class="w-10 h-10 rounded-full bg-amber-warm/30 border border-amber-soft/50 flex items-center justify-center font-serif font-semibold text-cream-50">RP</div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-cream-50">Raka Pratama, S.Ars</h4>
+                                    <span class="text-xs text-cream-300/70">Potret Wisuda & Keluarga</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             HALAMAN 2: GALERI PORTOFOLIO
+             ================================================================ -->
+        <section id="page-galeri" class="page-section">
+            <!-- Header Halaman dengan Background Foto -->
+            <div class="relative py-20 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1920&q=80" 
+                     alt="Latar Galeri Fotografi" 
+                     onerror="this.src='https://placehold.co/1920x600/18181B/FAF9F6?text=Galeri+Portofolio'"
+                     class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-charcoal-950/80"></div>
+                
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="text-xs uppercase tracking-[0.25em] text-amber-soft font-semibold block mb-3">Arsip Visual</span>
+                    <h1 class="font-serif text-4xl sm:text-6xl text-cream-50 mb-4">Galeri Portofolio</h1>
+                    <p class="max-w-xl mx-auto text-cream-200/85 text-sm sm:text-base font-light">
+                        Eksplorasi ragam cerita yang telah kami abadikan. Klik pada setiap foto untuk melihat detail konsep dan pengaturan teknis lensa.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Filter & Masonry Grid -->
+            <div class="bg-cream-50 text-charcoal-900 py-16 min-h-[60vh]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Filter Kategori Interaktif -->
+                    <div id="portfolio-filters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+                        <button onclick="filterPortfolio('Semua')" data-filter="Semua" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-charcoal-900 text-cream-50 shadow-sm">
+                            Semua Karya
+                        </button>
+                        <button onclick="filterPortfolio('Wedding')" data-filter="Wedding" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-cream-200/70 text-charcoal-800 hover:bg-cream-200">
+                            Wedding
+                        </button>
+                        <button onclick="filterPortfolio('Potret Studio')" data-filter="Potret Studio" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-cream-200/70 text-charcoal-800 hover:bg-cream-200">
+                            Potret Studio
+                        </button>
+                        <button onclick="filterPortfolio('Produk & Komersial')" data-filter="Produk & Komersial" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-cream-200/70 text-charcoal-800 hover:bg-cream-200">
+                            Produk & Komersial
+                        </button>
+                        <button onclick="filterPortfolio('Wisuda')" data-filter="Wisuda" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-cream-200/70 text-charcoal-800 hover:bg-cream-200">
+                            Wisuda
+                        </button>
+                    </div>
+
+                    <!-- Container Masonry Grid (Diisi via JS) -->
+                    <div id="portfolio-grid" class="masonry-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             HALAMAN 3: LAYANAN & PAKET
+             ================================================================ -->
+        <section id="page-layanan" class="page-section">
+            <!-- Header Latar Belakang Foto -->
+            <div class="relative py-20 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1920&q=80" 
+                     alt="Latar Layanan Studio" 
+                     onerror="this.src='https://placehold.co/1920x600/18181B/FAF9F6?text=Layanan+dan+Paket'"
+                     class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-charcoal-950/80"></div>
+
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="text-xs uppercase tracking-[0.25em] text-amber-soft font-semibold block mb-3">Investasi Kenangan</span>
+                    <h1 class="font-serif text-4xl sm:text-6xl text-cream-50 mb-4">Layanan & Paket Sesi</h1>
+                    <p class="max-w-xl mx-auto text-cream-200/85 text-sm sm:text-base font-light">
+                        Pilihan paket transparan yang dirancang untuk menyesuaikan kebutuhan personal, perayaan cinta, hingga identitas visual merek Anda.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kartu Paket Harga -->
+            <div class="bg-cream-50 text-charcoal-900 py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                        
+                        <!-- Paket 1: Potret Personal & Wisuda -->
+                        <div class="rounded-3xl bg-white border border-cream-200 p-8 sm:p-10 flex flex-col justify-between shadow-sm hover:shadow-xl transition-shadow">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3.5 py-1 rounded-full bg-cream-100 text-charcoal-800 text-xs font-semibold uppercase tracking-wider">Personal & Wisuda</span>
+                                    <i data-lucide="user" class="w-5 h-5 text-amber-warm"></i>
+                                </div>
+                                <h3 class="font-serif text-3xl font-semibold text-charcoal-900 mb-2">Paket Potret Personal</h3>
+                                <p class="text-sm text-charcoal-700 mb-6">Ideal untuk potret profil profesional, kelulusan wisuda, maupun sesi keluarga kecil di studio.</p>
+                                
+                                <div class="pb-6 mb-6 border-b border-cream-200">
+                                    <span class="text-xs text-charcoal-700 block">Mulai dari</span>
+                                    <span class="font-serif text-4xl font-bold text-charcoal-900">Rp 850.000</span>
+                                    <span class="text-xs text-charcoal-700"> / sesi</span>
+                                </div>
+
+                                <ul class="space-y-3.5 text-sm text-charcoal-800 mb-8">
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-warm shrink-0 mt-0.5"></i>
+                                        <span>Durasi pemotretan 90 menit di Indoor Studio</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-warm shrink-0 mt-0.5"></i>
+                                        <span>2 Pilihan Latar Belakang (Backdrop Artistik)</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-warm shrink-0 mt-0.5"></i>
+                                        <span>25 Foto Edit Resolusi Tinggi (Color Grading)</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-warm shrink-0 mt-0.5"></i>
+                                        <span>Seluruh file asli (All Unedited Files) via Cloud</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-warm shrink-0 mt-0.5"></i>
+                                        <span>Gratis 2 cetak foto ukuran 10R dengan bingkai kayu</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <button onclick="selectPackageAndBook('Paket Potret Personal (Rp 850.000)')" class="w-full py-4 rounded-xl border border-charcoal-900 text-charcoal-900 hover:bg-charcoal-900 hover:text-cream-50 font-medium text-sm transition-colors flex items-center justify-center gap-2">
+                                <span>Pilih Paket Ini</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Paket 2: Pre-Wedding & Wedding (Unggulan dengan Latar Gelap Elegan) -->
+                        <div class="rounded-3xl bg-charcoal-900 text-cream-50 p-8 sm:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden lg:-translate-y-4">
+                            <div class="absolute top-0 right-0 bg-amber-warm text-cream-50 text-[11px] font-semibold uppercase tracking-widest px-4 py-1.5 rounded-bl-2xl">
+                                Paling Diminati
+                            </div>
+                            
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3.5 py-1 rounded-full bg-charcoal-800 text-amber-soft text-xs font-semibold uppercase tracking-wider">Kisah Cinta</span>
+                                    <i data-lucide="heart" class="w-5 h-5 text-amber-soft"></i>
+                                </div>
+                                <h3 class="font-serif text-3xl font-semibold text-cream-50 mb-2">Paket Pre-Wedding / Wedding</h3>
+                                <p class="text-sm text-cream-300/80 mb-6">Pendokumentasian penuh kehangatan untuk merayakan momen sakral bersama pasangan Anda.</p>
+                                
+                                <div class="pb-6 mb-6 border-b border-cream-200/15">
+                                    <span class="text-xs text-cream-300/70 block">Mulai dari</span>
+                                    <span class="font-serif text-4xl font-bold text-cream-50">Rp 3.500.000</span>
+                                    <span class="text-xs text-cream-300/70"> / paket</span>
+                                </div>
+
+                                <ul class="space-y-3.5 text-sm text-cream-100 mb-8">
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-soft shrink-0 mt-0.5"></i>
+                                        <span>Sesi Half-Day (4 Jam) Studio & Lokasi Outdoor</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-soft shrink-0 mt-0.5"></i>
+                                        <span>2 Fotografer Utama + Pengarah Gaya (Art Director)</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-soft shrink-0 mt-0.5"></i>
+                                        <span>80 Foto Edit Tone Editorial Eksklusif</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-soft shrink-0 mt-0.5"></i>
+                                        <span>1 Album Photobook Linen Eksklusif (20 Halaman)</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-soft shrink-0 mt-0.5"></i>
+                                        <span>1 Cetak Kanvas Ukuran 60x90 cm Siap Pajang</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <button onclick="selectPackageAndBook('Paket Pre-Wedding / Wedding (Rp 3.500.000)')" class="w-full py-4 rounded-xl bg-amber-warm hover:bg-amber-soft text-cream-50 font-medium text-sm transition-colors flex items-center justify-center gap-2 shadow-lg">
+                                <span>Pilih Paket Ini</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Paket 3: Katalog Produk & Komersial -->
+                        <div class="rounded-3xl bg-white border border-cream-200 p-8 sm:p-10 flex flex-col justify-between shadow-sm hover:shadow-xl transition-shadow">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3.5 py-1 rounded-full bg-cream-100 text-charcoal-800 text-xs font-semibold uppercase tracking-wider">Bisnis & Brand</span>
+                                    <i data-lucide="briefcase" class="w-5 h-5 text-amber-warm"></i>
+                                </div>
+                                <h3 class="font-serif text-3xl font-semibold text-charcoal-900 mb-2">Paket Katalog Produk</h3>
+                                <p class="text-sm text-charcoal-700 mb-6">Tingkatkan nilai estetika produk kuliner, fesyen, maupun kriya lokal dengan tata cahaya presisi.</p>
+                                
+                                <div class="pb-6 mb-6 border-b border-cream-200">
+                                    <span class="text-xs text-charcoal-700 block">Mulai dari</span>
+                                    <span class="font-serif text-4xl font-bold text-charcoal-900">Rp 1.750.000</span>
+                                    <span class="text-xs text-charcoal-700"> / sesi</span>
+                                </div>
+
+                                <ul class="space-y-3.5 text-sm text-charcoal-800 mb-8">
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-warm shrink-0 mt-0.5"></i>
+                                        <span>Maksimal 15 SKU Produk (Konsep Clean & Lifestyle)</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-warm shrink-0 mt-0.5"></i>
+                                        <span>Properti & Styling Set Meja Tematik Studio</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-warm shrink-0 mt-0.5"></i>
+                                        <span>45 Foto High-Res (3 Sudut Pengambilan per Produk)</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-warm shrink-0 mt-0.5"></i>
+                                        <span>Retouching Detail Tekstur & Warna Akurat</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="check" class="w-4 h-4 text-amber-warm shrink-0 mt-0.5"></i>
+                                        <span>Lisensi Penggunaan Komersial Penuh</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <button onclick="selectPackageAndBook('Paket Katalog Produk (Rp 1.750.000)')" class="w-full py-4 rounded-xl border border-charcoal-900 text-charcoal-900 hover:bg-charcoal-900 hover:text-cream-50 font-medium text-sm transition-colors flex items-center justify-center gap-2">
+                                <span>Pilih Paket Ini</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             HALAMAN 4: TENTANG KAMI (ABOUT)
+             ================================================================ -->
+        <section id="page-tentang" class="page-section">
+            <!-- Hero Cerita Studio dengan Background Suasana Studio -->
+            <div class="relative py-24 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1527011046414-4781f1f94f8c?auto=format&fit=crop&w=1920&q=80" 
+                     alt="Interior Studio Lensa Kita" 
+                     onerror="this.src='https://placehold.co/1920x800/18181B/FAF9F6?text=Tentang+Lensa+Kita'"
+                     class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-charcoal-950/80"></div>
+
+                <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="text-xs uppercase tracking-[0.25em] text-amber-soft font-semibold block mb-3">Filosofi & Jiwa</span>
+                    <h1 class="font-serif text-4xl sm:text-6xl text-cream-50 mb-6">Tentang Lensa Kita</h1>
+                    <p class="font-serif italic text-xl sm:text-2xl text-cream-200 leading-relaxed">
+                        "Kami percaya fotografi bukan sekadar membekukan waktu, melainkan merawat perasaan agar tetap hangat saat dikenang puluhan tahun kemudian."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Narasi & Fasilitas Studio -->
+            <div class="bg-cream-50 text-charcoal-900 py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
+                        <div class="relative rounded-3xl overflow-hidden shadow-xl h-[460px]">
+                            <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Peralatan Studio dan Pencahayaan" 
+                                 onerror="this.src='https://placehold.co/800x600/E7E5E4/18181B?text=Ruang+Studio'"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-6">
+                            <span class="text-xs uppercase tracking-[0.25em] text-amber-warm font-semibold">Awal Perjalanan</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal-900 leading-tight">
+                                Lahir dari Kecintaan pada Cahaya Alami & Cerita Jujur
+                            </h2>
+                            <p class="text-charcoal-700 leading-relaxed text-sm sm:text-base">
+                                Didirikan pada tahun 2019, <strong>Lensa Kita</strong> berangkat dari keinginan menghadirkan ruang studio yang terasa seperti rumah—jauh dari kesan kaku dan terburu-buru. Kami memadukan jendela cahaya alami berukuran besar dengan sistem pencahayaan studio modern berstandar editorial.
+                            </p>
+                            <p class="text-charcoal-700 leading-relaxed text-sm sm:text-base">
+                                Setiap sesi diawali dengan diskusi santai untuk memahami karakter dan cerita Anda, sehingga setiap ekspresi yang tertangkap terasa organik dan autentik.
+                            </p>
+
+                            <!-- Fasilitas Studio -->
+                            <div class="grid grid-cols-2 gap-4 pt-4">
+                                <div class="p-4 rounded-2xl bg-cream-100 border border-cream-200">
+                                    <i data-lucide="sun" class="w-5 h-5 text-amber-warm mb-2"></i>
+                                    <h4 class="font-semibold text-sm text-charcoal-900">Natural Light Bay</h4>
+                                    <p class="text-xs text-charcoal-700 mt-1">Jendela hadap timur untuk cahaya pagi yang lembut.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-cream-100 border border-cream-200">
+                                    <i data-lucide="sparkles" class="w-5 h-5 text-amber-warm mb-2"></i>
+                                    <h4 class="font-semibold text-sm text-charcoal-900">Ruang Rias Privat</h4>
+                                    <p class="text-xs text-charcoal-700 mt-1">Dilengkapi cermin pencahayaan CRI tinggi & wardrobe.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profil Tim Fotografer -->
+                    <div>
+                        <div class="text-center max-w-2xl mx-auto mb-14">
+                            <span class="text-xs uppercase tracking-[0.25em] text-amber-warm font-semibold block mb-2">Di Balik Lensa</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal-900">Tim Kreatif Kami</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <!-- Anggota 1 -->
+                            <div class="bg-white rounded-2xl overflow-hidden border border-cream-200 shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
+                                     alt="Dimas Mahendra" 
+                                     onerror="this.src='https://placehold.co/600x600/E7E5E4/18181B?text=Dimas+Mahendra'"
+                                     class="w-full h-72 object-cover">
+                                <div class="p-6">
+                                    <h3 class="font-serif text-2xl font-semibold text-charcoal-900">Dimas Mahendra</h3>
+                                    <span class="text-xs uppercase tracking-wider text-amber-warm font-medium block mb-3">Founder & Lead Photographer</span>
+                                    <p class="text-sm text-charcoal-700">Spesialis potret editorial dan dokumenter pernikahan dengan pendekatan penceritaan sinematik.</p>
+                                </div>
+                            </div>
+
+                            <!-- Anggota 2 -->
+                            <div class="bg-white rounded-2xl overflow-hidden border border-cream-200 shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" 
+                                     alt="Nadia Larasati" 
+                                     onerror="this.src='https://placehold.co/600x600/E7E5E4/18181B?text=Nadia+Larasati'"
+                                     class="w-full h-72 object-cover">
+                                <div class="p-6">
+                                    <h3 class="font-serif text-2xl font-semibold text-charcoal-900">Nadia Larasati</h3>
+                                    <span class="text-xs uppercase tracking-wider text-amber-warm font-medium block mb-3">Art Director & Stylist</span>
+                                    <p class="text-sm text-charcoal-700">Merancang komposisi visual, palet warna, serta arahan gaya agar setiap subjek tampil percaya diri.</p>
+                                </div>
+                            </div>
+
+                            <!-- Anggota 3 -->
+                            <div class="bg-white rounded-2xl overflow-hidden border border-cream-200 shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80" 
+                                     alt="Bagas Wijaya" 
+                                     onerror="this.src='https://placehold.co/600x600/E7E5E4/18181B?text=Bagas+Wijaya'"
+                                     class="w-full h-72 object-cover">
+                                <div class="p-6">
+                                    <h3 class="font-serif text-2xl font-semibold text-charcoal-900">Bagas Wijaya</h3>
+                                    <span class="text-xs uppercase tracking-wider text-amber-warm font-medium block mb-3">Commercial & Lighting Specialist</span>
+                                    <p class="text-sm text-charcoal-700">Ahli tata cahaya studio untuk fotografi produk, kuliner, dan detail arsitektur berpresisi tinggi.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             HALAMAN 5: BOOKING & KONTAK
+             ================================================================ -->
+        <section id="page-booking" class="page-section">
+            <div class="relative min-h-[calc(100vh-5rem)] py-16 sm:py-24 overflow-hidden">
+                <!-- Background Fotografi Suasana Hangat -->
+                <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1920&q=80" 
+                     alt="Latar Belakang Booking Studio" 
+                     onerror="this.src='https://placehold.co/1920x1080/18181B/FAF9F6?text=Booking+Lensa+Kita'"
+                     class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-charcoal-950/85"></div>
+
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-14">
+                        <span class="text-xs uppercase tracking-[0.25em] text-amber-soft font-semibold block mb-2">Reservasi & Konsultasi</span>
+                        <h1 class="font-serif text-4xl sm:text-5xl text-cream-50 mb-4">Mulai Cerita Anda Bersama Kami</h1>
+                        <p class="text-cream-200/80 text-sm sm:text-base font-light">
+                            Lengkapi formulir reservasi di bawah ini. Tim kami akan segera mengonfirmasi ketersediaan jadwal dan detail konsep sesi Anda.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <!-- Kolom Kiri: Informasi Studio & Kontak -->
+                        <div class="lg:col-span-5 glass-dark rounded-3xl p-8 space-y-8">
+                            <div>
+                                <h3 class="font-serif text-2xl text-cream-50 mb-2">Studio Lensa Kita</h3>
+                                <p class="text-sm text-cream-300/80 leading-relaxed">
+                                    Kunjungi ruang kreatif kami untuk berkonsultasi langsung sambil menikmati secangkir kopi hangat.
+                                </p>
+                            </div>
+
+                            <div class="space-y-5 text-sm">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-charcoal-800 border border-cream-200/10 flex items-center justify-center shrink-0 text-amber-soft">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-cream-50">Alamat Studio</h4>
+                                        <p class="text-cream-300/80 mt-0.5">Jl. Kemang Raya No. 48B, Jakarta Selatan, 12730</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-charcoal-800 border border-cream-200/10 flex items-center justify-center shrink-0 text-amber-soft">
+                                        <i data-lucide="clock" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-cream-50">Jam Operasional</h4>
+                                        <p class="text-cream-300/80 mt-0.5">Selasa – Minggu: 09.00 – 20.00 WIB<br><span class="text-xs text-amber-soft">(Senin tutup / khusus janji temu)</span></p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-charcoal-800 border border-cream-200/10 flex items-center justify-center shrink-0 text-amber-soft">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-cream-50">WhatsApp & Telepon</h4>
+                                        <p class="text-cream-300/80 mt-0.5">+62 812-8890-4421</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-charcoal-800 border border-cream-200/10 flex items-center justify-center shrink-0 text-amber-soft">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-cream-50">Surel Resmi</h4>
+                                        <p class="text-cream-300/80 mt-0.5">halo@lensakita.studio</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Kanan: Formulir Pemesanan Interaktif -->
+                        <div class="lg:col-span-7 glass-light text-charcoal-900 rounded-3xl p-8 sm:p-10 shadow-2xl">
+                            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-6">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-2">Nama Lengkap *</label>
+                                        <input type="text" id="client-name" required placeholder="Contoh: Rania Putri" 
+                                               class="w-full px-4 py-3.5 rounded-xl bg-white border border-cream-300 text-charcoal-900 text-sm focus:outline-none focus:border-amber-warm focus:ring-2 focus:ring-amber-warm/20 transition-all">
+                                    </div>
+                                    <div>
+                                        <label for="client-contact" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-2">No. WhatsApp / Email *</label>
+                                        <input type="text" id="client-contact" required placeholder="0812xxxx atau nama@email.com" 
+                                               class="w-full px-4 py-3.5 rounded-xl bg-white border border-cream-300 text-charcoal-900 text-sm focus:outline-none focus:border-amber-warm focus:ring-2 focus:ring-amber-warm/20 transition-all">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="package-select" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-2">Pilihan Paket Sesi *</label>
+                                        <select id="package-select" required 
+                                                class="w-full px-4 py-3.5 rounded-xl bg-white border border-cream-300 text-charcoal-900 text-sm focus:outline-none focus:border-amber-warm focus:ring-2 focus:ring-amber-warm/20 transition-all">
+                                            <option value="Paket Potret Personal (Rp 850.000)">Paket Potret Personal (Rp 850.000)</option>
+                                            <option value="Paket Pre-Wedding / Wedding (Rp 3.500.000)">Paket Pre-Wedding / Wedding (Rp 3.500.000)</option>
+                                            <option value="Paket Katalog Produk (Rp 1.750.000)">Paket Katalog Produk (Rp 1.750.000)</option>
+                                            <option value="Sesi Kustom / Konsultasi Konsep">Sesi Kustom / Konsultasi Konsep</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="session-date" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-2">Rencana Tanggal Pemotretan *</label>
+                                        <input type="date" id="session-date" required 
+                                               class="w-full px-4 py-3.5 rounded-xl bg-white border border-cream-300 text-charcoal-900 text-sm focus:outline-none focus:border-amber-warm focus:ring-2 focus:ring-amber-warm/20 transition-all">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="session-notes" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-2">Catatan Konsep / Referensi Khusus</label>
+                                    <textarea id="session-notes" rows="4" placeholder="Ceritakan jumlah peserta, nuansa warna yang diinginkan, atau pertanyaan khusus lainnya..." 
+                                              class="w-full px-4 py-3.5 rounded-xl bg-white border border-cream-300 text-charcoal-900 text-sm focus:outline-none focus:border-amber-warm focus:ring-2 focus:ring-amber-warm/20 transition-all"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-4 rounded-xl bg-charcoal-900 hover:bg-amber-warm text-cream-50 font-medium text-sm tracking-wide transition-all flex items-center justify-center gap-2 shadow-lg">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    <span>Kirim Permintaan Reservasi</span>
+                                </button>
+                            </form>
+
+                            <!-- Panel Konfirmasi Instan (Muncul setelah submit) -->
+                            <div id="booking-confirmation" class="hidden text-center py-6 space-y-5">
+                                <div class="w-16 h-16 rounded-full bg-amber-warm/15 text-amber-warm flex items-center justify-center mx-auto">
+                                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                                </div>
+                                <h3 class="font-serif text-3xl font-semibold text-charcoal-900">Reservasi Anda Telah Tercatat</h3>
+                                <p class="text-sm text-charcoal-700 max-w-md mx-auto leading-relaxed">
+                                    Terima kasih, <strong id="confirm-name" class="text-charcoal-900"></strong>. Permintaan sesi Anda untuk <strong id="confirm-package" class="text-amber-warm"></strong> pada tanggal <strong id="confirm-date" class="text-charcoal-900"></strong> telah masuk ke sistem studio kami.
+                                </p>
+                                <div class="p-4 rounded-2xl bg-cream-100 border border-cream-200 text-xs text-charcoal-800 max-w-md mx-auto">
+                                    Kode Referensi Booking: <span id="confirm-code" class="font-mono font-bold text-charcoal-900"></span><br>
+                                    Admin kami akan menghubungi <span id="confirm-contact" class="font-medium"></span> dalam maksimal 1x24 jam.
+                                </div>
+                                <div class="pt-2">
+                                    <button onclick="resetBookingForm()" class="px-6 py-2.5 rounded-full border border-charcoal-900 text-charcoal-900 hover:bg-charcoal-900 hover:text-cream-50 text-xs font-medium transition-colors">
+                                        Buat Reservasi Lainnya
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ELEGAN ==================== -->
+    <footer class="bg-charcoal-950 text-cream-300 border-t border-cream-200/10 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-cream-200/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <i data-lucide="aperture" class="w-6 h-6 text-amber-soft"></i>
+                        <span class="font-serif text-2xl font-semibold text-cream-50">Lensa Kita</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-cream-300/70 max-w-sm">
+                        Studio fotografi editorial yang mengutamakan kehangatan cahaya, kejujuran ekspresi, dan kualitas arsip abadi.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-6 text-sm">
+                    <button onclick="navigateTo('beranda')" class="hover:text-amber-soft transition-colors">Beranda</button>
+                    <button onclick="navigateTo('galeri')" class="hover:text-amber-soft transition-colors">Galeri</button>
+                    <button onclick="navigateTo('layanan')" class="hover:text-amber-soft transition-colors">Layanan</button>
+                    <button onclick="navigateTo('tentang')" class="hover:text-amber-soft transition-colors">Tentang Kami</button>
+                    <button onclick="navigateTo('booking')" class="hover:text-amber-soft transition-colors">Booking</button>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-300/60">
+                <p>&copy; 2026 Studio Fotografi Lensa Kita. Seluruh Hak Cipta Dilindungi.</p>
+                <div class="flex items-center gap-4">
+                    <span class="inline-flex items-center gap-1.5"><i data-lucide="instagram" class="w-3.5 h-3.5 text-amber-soft"></i> @lensakita.studio</span>
+                    <span>•</span>
+                    <span>Jakarta Selatan, Indonesia</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL LIGHTBOX GALERI ==================== -->
+    <div id="lightbox-modal" onclick="closeLightbox(event)" class="fixed inset-0 z-50 hidden bg-charcoal-950/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
+        <div onclick="event.stopPropagation()" class="relative max-w-5xl w-full glass-dark rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+            <!-- Tombol Tutup -->
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-charcoal-900/80 text-cream-50 hover:bg-amber-warm flex items-center justify-center transition-colors" aria-label="Tutup Preview">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Gambar Utama -->
+            <div class="lg:col-span-8 bg-charcoal-950 flex items-center justify-center max-h-[65vh] lg:max-h-[82vh] overflow-hidden">
+                <img id="lightbox-img" src="" alt="Preview Karya" class="w-full h-full object-contain">
+            </div>
+
+            <!-- Detail Konsep & Metadata Kamera -->
+            <div class="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between bg-charcoal-900 text-cream-50">
+                <div>
+                    <span id="lightbox-category" class="inline-block px-3 py-1 rounded-full bg-amber-warm/20 text-amber-soft text-xs font-semibold uppercase tracking-wider mb-3"></span>
+                    <h3 id="lightbox-title" class="font-serif text-3xl font-semibold text-cream-50 mb-3"></h3>
+                    <p id="lightbox-desc" class="text-sm text-cream-300/85 leading-relaxed mb-6"></p>
+                    
+                    <div class="space-y-3 pt-5 border-t border-cream-200/10 text-xs">
+                        <div class="flex items-center gap-2.5 text-cream-200">
+                            <i data-lucide="camera" class="w-4 h-4 text-amber-soft"></i>
+                            <span id="lightbox-camera"></span>
+                        </div>
+                        <div class="flex items-center gap-2.5 text-cream-200">
+                            <i data-lucide="sun-medium" class="w-4 h-4 text-amber-soft"></i>
+                            <span id="lightbox-lighting"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 mt-6 border-t border-cream-200/10">
+                    <button onclick="bookFromLightbox()" class="w-full py-3.5 rounded-xl bg-amber-warm hover:bg-amber-soft text-cream-50 text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                        <span>Pesan Konsep Serupa</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LOGIKA JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        // Data Portofolio Studio Lensa Kita
+        const portfolioData = [
+            {
+                id: 1,
+                title: "Janji di Bawah Senja",
+                category: "Wedding",
+                image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80",
+                description: "Sesi pre-wedding bernuansa hangat memanfaatkan cahaya golden hour untuk menangkap keintiman alami pasangan tanpa arahan yang kaku.",
+                camera: "Sony A7R IV • Lensa 50mm f/1.2 GM",
+                lighting: "Natural Golden Hour + Reflektor Emas Lembut"
+            },
+            {
+                id: 2,
+                title: "Monolog Cahaya Hangat",
+                category: "Potret Studio",
+                image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80",
+                description: "Eksplorasi potret close-up editorial dengan penekanan pada ekspresi mata dan gradasi bayangan lembut di sisi wajah.",
+                camera: "Canon EOS R5 • Lensa 85mm f/1.4L",
+                lighting: "Single Octabox 120cm + Warm Gel"
+            },
+            {
+                id: 3,
+                title: "Estetika Detail Kriya",
+                category: "Produk & Komersial",
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80",
+                description: "Fotografi komersial jam tangan minimalis dengan penataan properti batu alam dan kontrol pantulan kaca yang presisi.",
+                camera: "Fujifilm GFX 100S • Lensa Macro 80mm",
+                lighting: "Dual Stripbox + Scrim Diffuser"
+            },
+            {
+                id: 4,
+                title: "Langkah Awal Sarjana",
+                category: "Wisuda",
+                image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80",
+                description: "Potret kelulusan bergaya klasik-modern yang merayakan pencapaian akademik dengan nuansa penuh kebanggaan dan kehangatan.",
+                camera: "Sony A7 IV • Lensa 35mm f/1.4 GM",
+                lighting: "Studio Key Light + Hair Rim Light"
+            },
+            {
+                id: 5,
+                title: "Sakral dalam Kesederhanaan",
+                category: "Wedding",
+                image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80",
+                description: "Dokumentasi akad pernikahan intim dengan palet warna earthy dan komposisi candid yang merekam emosi keluarga.",
+                camera: "Leica Q2 • Summilux 28mm f/1.7",
+                lighting: "Ambient Window Light"
+            },
+            {
+                id: 6,
+                title: "Aroma Pagi Artisan",
+                category: "Produk & Komersial",
+                image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80",
+                description: "Kampanye visual kedai kopi spesialti yang menonjolkan tekstur crema, uap hangat, dan atmosfer meja kayu.",
+                camera: "Canon EOS R5 • Lensa 50mm f/1.2L",
+                lighting: "Backlight Window Simulation"
+            },
+            {
+                id: 7,
+                title: "Karakter & Siluet",
+                category: "Potret Studio",
+                image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1000&q=80",
+                description: "Potret personal monokromatik hangat untuk profil seniman dan kreator independen.",
+                camera: "Sony A7R IV • Lensa 85mm f/1.8",
+                lighting: "High-Contrast Chiaroscuro Setup"
+            },
+            {
+                id: 8,
+                title: "Toga & Cerita Keluarga",
+                category: "Wisuda",
+                image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1000&q=80",
+                description: "Sesi wisuda bersama sahabat dan keluarga di latar kanvas hand-painted studio Lensa Kita.",
+                camera: "Nikon Z7 II • Lensa 50mm f/1.2 S",
+                lighting: "Large Parabolic Umbrella"
+            }
+        ];
+
+        let currentLightboxItem = null;
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderPortfolio('Semua');
+            
+            // Set minimal tanggal booking ke hari ini
+            const dateInput = document.getElementById('session-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+            }
+        });
+
+        // Navigasi Multi-Halaman (SPA Halus)
+        function navigateTo(pageId) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Tampilkan halaman tujuan
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Perbarui status aktif navigasi desktop
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.nav === pageId) {
+                    link.classList.remove('text-cream-200/80');
+                    link.classList.add('text-amber-soft');
+                } else {
+                    link.classList.remove('text-amber-soft');
+                    link.classList.add('text-cream-200/80');
+                }
+            });
+
+            // Perbarui status aktif navigasi mobile
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                if (link.dataset.navMobile === pageId) {
+                    link.classList.add('text-amber-soft', 'bg-charcoal-800/60');
+                    link.classList.remove('text-cream-200');
+                } else {
+                    link.classList.remove('text-amber-soft', 'bg-charcoal-800/60');
+                    link.classList.add('text-cream-200');
+                }
+            });
+
+            // Tutup menu mobile jika sedang terbuka
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+
+            // Scroll halus ke atas layar
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle Menu Mobile
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Render Item Galeri Portofolio
+        function renderPortfolio(category) {
+            const grid = document.getElementById('portfolio-grid');
+            const filtered = category === 'Semua' 
+                ? portfolioData 
+                : portfolioData.filter(item => item.category === category);
+
+            grid.innerHTML = filtered.map(item => `
+                <div onclick="openLightbox(${item.id})" class="masonry-item group relative rounded-2xl overflow-hidden bg-cream-200 cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500">
+                    <img src="${item.image}" 
+                         alt="${item.title}" 
+                         onerror="this.src='https://placehold.co/800x1000/E7E5E4/18181B?text=${encodeURIComponent(item.title)}'"
+                         class="w-full h-auto object-cover block group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/85 via-charcoal-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-[11px] uppercase tracking-widest text-amber-soft font-semibold">${item.category}</span>
+                        <h3 class="font-serif text-2xl text-cream-50 mt-1">${item.title}</h3>
+                        <span class="inline-flex items-center gap-1.5 text-xs text-cream-200/90 mt-2">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Klik untuk detail
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Filter Kategori Portofolio
+        function filterPortfolio(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-cream-200/70', 'text-charcoal-800', 'hover:bg-cream-200');
+                    btn.classList.add('bg-charcoal-900', 'text-cream-50', 'shadow-sm');
+                } else {
+                    btn.classList.remove('bg-charcoal-900', 'text-cream-50', 'shadow-sm');
+                    btn.classList.add('bg-cream-200/70', 'text-charcoal-800', 'hover:bg-cream-200');
+                }
+            });
+
+            renderPortfolio(category);
+        }
+
+        // Buka Modal Lightbox
+        function openLightbox(id) {
+            const item = portfolioData.find(p => p.id === id);
+            if (!item) return;
+
+            currentLightboxItem = item;
+            document.getElementById('lightbox-img').src = item.image;
+            document.getElementById('lightbox-category').textContent = item.category;
+            document.getElementById('lightbox-title').textContent = item.title;
+            document.getElementById('lightbox-desc').textContent = item.description;
+            document.getElementById('lightbox-camera').textContent = item.camera;
+            document.getElementById('lightbox-lighting').textContent = item.lighting;
+
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        // Tutup Modal Lightbox
+        function closeLightbox(event) {
+            if (event && event.target !== event.currentTarget) return;
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Booking dari Lightbox
+        function bookFromLightbox() {
+            closeLightbox();
+            if (currentLightboxItem) {
+                const notesField = document.getElementById('session-notes');
+                notesField.value = `Tertarik dengan konsep "${currentLightboxItem.title}" (Kategori: ${currentLightboxItem.category}).`;
+            }
+            navigateTo('booking');
+        }
+
+        // Pilih Paket dari Halaman Layanan -> Otomatis Terisi di Halaman Booking
+        function selectPackageAndBook(packageName) {
+            const selectEl = document.getElementById('package-select');
+            if (selectEl) {
+                selectEl.value = packageName;
+            }
+            resetBookingForm(false);
+            navigateTo('booking');
+        }
+
+        // Tangani Submit Form Booking & Tampilkan Konfirmasi Instan
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('client-name').value.trim();
+            const contact = document.getElementById('client-contact').value.trim();
+            const pkg = document.getElementById('package-select').value;
+            const dateRaw = document.getElementById('session-date').value;
+
+            // Format tanggal ke Bahasa Indonesia
+            const dateObj = new Date(dateRaw);
+            const formattedDate = dateObj.toLocaleDateString('id-ID', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            // Buat kode booking unik
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const bookingCode = `LK-${new Date().getFullYear()}-${randomNum}`;
+
+            document.getElementById('confirm-name').textContent = name;
+            document.getElementById('confirm-contact').textContent = contact;
+            document.getElementById('confirm-package').textContent = pkg;
+            document.getElementById('confirm-date').textContent = formattedDate;
+            document.getElementById('confirm-code').textContent = bookingCode;
+
+            document.getElementById('booking-form').classList.add('hidden');
+            document.getElementById('booking-confirmation').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // Reset Form Booking
+        function resetBookingForm(clearInputs = true) {
+            if (clearInputs) {
+                document.getElementById('booking-form').reset();
+            }
+            document.getElementById('booking-confirmation').classList.add('hidden');
+            document.getElementById('booking-form').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
