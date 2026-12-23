@@ -5,42 +5,48 @@ const catalogItems = [
     kategori: "meja",
     harga: "Rp6.500.000",
     deskripsi: "Kayu jati solid 160x80 cm dengan finishing matte oil tahan air.",
-    warna: "#8b5e3c"
+    warna: "#8b5e3c",
+    gambar: "https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=600&q=80"
   },
   {
     judul: "Kursi Santai Rangka Mahoni",
     kategori: "kursi",
     harga: "Rp1.250.000",
     deskripsi: "Desain ergonomis dengan anyaman rotan sintetis halus.",
-    warna: "#a47551"
+    warna: "#a47551",
+    gambar: "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=600&q=80"
   },
   {
     judul: "Lemari Pakaian 2 Pintu",
     kategori: "lemari",
     harga: "Rp5.800.000",
     deskripsi: "Dilengkapi engsel soft-close dan sekat laci dalam.",
-    warna: "#6f4e37"
+    warna: "#6f4e37",
+    gambar: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=600&q=80"
   },
   {
     judul: "Proyek: Interior Kafe Kopi Senja",
     kategori: "portofolio",
     harga: "Custom Project",
     deskripsi: "Pengerjaan 12 set meja-kursi bar dan rak dinding kayu suar di Singaraja.",
-    warna: "#4f3524"
+    warna: "#4f3524",
+    gambar: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80"
   },
   {
     judul: "Meja Kerja Floating",
     kategori: "meja",
     harga: "Rp2.100.000",
     deskripsi: "Hemat ruang dengan dua laci tersembunyi untuk kabel dan alat tulis.",
-    warna: "#7f5539"
+    warna: "#7f5539",
+    gambar: "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=600&q=80"
   },
   {
     judul: "Proyek: Kitchen Set Villa Ubud",
     kategori: "portofolio",
     harga: "Custom Project",
     deskripsi: "Kitchen set full kayu jati kombinasi top table batu alam.",
-    warna: "#5c4033"
+    warna: "#5c4033",
+    gambar: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80"
   }
 ];
 
@@ -63,7 +69,7 @@ if (menuToggle && mainNav) {
   });
 }
 
-// Merender kartu katalog menggunakan DOM API agar terhindar dari XSS (Cross-Site Scripting)
+// Merender kartu katalog menggunakan DOM API agar terhindar dari XSS
 function renderCatalog(filter = "semua") {
   if (!catalogGrid) return;
   catalogGrid.innerHTML = "";
@@ -76,10 +82,16 @@ function renderCatalog(filter = "semua") {
     const card = document.createElement("article");
     card.className = "card";
 
+    // Wadah gambar produk
     const thumb = document.createElement("div");
     thumb.className = "product-thumb";
     thumb.style.backgroundColor = item.warna;
-    thumb.textContent = item.judul;
+
+    const img = document.createElement("img");
+    img.src = item.gambar;
+    img.alt = item.judul;
+    img.loading = "lazy";
+    thumb.appendChild(img);
 
     const badge = document.createElement("span");
     badge.className = "badge";
@@ -142,15 +154,13 @@ if (quoteForm && layananSelect) {
       `Kebutuhan / Ukuran: ${catatan}`
     ].join("\n");
 
-    // Menyandikan teks agar karakter khusus dan baris baru aman di dalam URL
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(pesan)}`;
 
     if (formFeedback) {
       formFeedback.textContent = "Mengalihkan ke WhatsApp dengan detail permintaan Anda...";
     }
 
-    // Menggunakan noopener dan noreferrer agar tab baru tidak dapat mengakses window.opener
     window.open(waUrl, "_blank", "noopener,noreferrer");
     quoteForm.reset();
   });
-}s
+}
