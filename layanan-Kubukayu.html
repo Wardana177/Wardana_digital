@@ -1,0 +1,137 @@
+<!-- layanan-Kubukayu.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kubu Kayu — Jasa &amp; Harga</title>
+  <link rel="stylesheet" href="Kubu-kayu.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="Kubu-Kayu.html" class="brand">Kubu Kayu</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false">&#9776;</button>
+      <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+        <a href="Kubu-Kayu.html" class="nav-link">Beranda</a>
+        <a href="Catalog-kubukayu.html" class="nav-link">Katalog &amp; Portofolio</a>
+        <a href="layanan-Kubukayu.html" class="nav-link active">Jasa &amp; Harga</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section>
+      <div class="section-header">
+        <h2>Jasa &amp; Daftar Harga</h2>
+        <p>Harga transparan sebagai estimasi awal. Nilai akhir disesuaikan dengan jenis kayu, ukuran, dan tingkat kerumitan.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card price-card">
+          <h3>Custom Furnitur</h3>
+          <p class="price">Mulai Rp1.800.000<span>/unit</span></p>
+          <ul>
+            <li>Konsultasi desain &amp; sketsa 2D</li>
+            <li>Pilihan kayu jati, mahoni, atau suar</li>
+            <li>Finishing natural oil / matte / doff</li>
+            <li>Pengerjaan 2–4 minggu</li>
+          </ul>
+          <button type="button" class="btn-secondary" data-service="Custom Furnitur">Tanya Jasa Ini</button>
+        </article>
+
+        <article class="card price-card featured">
+          <h3>Interior Set (Kitchen / Villa)</h3>
+          <p class="price">Mulai Rp3.200.000<span>/meter lari</span></p>
+          <ul>
+            <li>Survei lokasi &amp; pengukuran presisi</li>
+            <li>Desain 3D sebelum produksi</li>
+            <li>Termasuk engsel &amp; rel soft-close</li>
+            <li>Pemasangan langsung di lokasi</li>
+          </ul>
+          <button type="button" class="btn-primary" data-service="Interior Set">Tanya Jasa Ini</button>
+        </article>
+
+        <article class="card price-card">
+          <h3>Restorasi &amp; Finishing Ulang</h3>
+          <p class="price">Mulai Rp450.000<span>/item</span></p>
+          <ul>
+            <li>Pengampelasan ulang permukaan</li>
+            <li>Perbaikan sambungan goyang/retak</li>
+            <li>Pelapisan ulang anti-jamur &amp; rayap</li>
+            <li>Cocok untuk furnitur lama bernilai tinggi</li>
+          </ul>
+          <button type="button" class="btn-secondary" data-service="Restorasi & Finishing Ulang">Tanya Jasa Ini</button>
+        </article>
+      </div>
+
+      <div class="section-block table-wrapper">
+        <h3>Estimasi Biaya Berdasarkan Jenis Kayu (Per Meter / Item Standar)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Layanan</th>
+              <th>Kayu Mahoni</th>
+              <th>Kayu Suar (Trembesi)</th>
+              <th>Kayu Jati Perhutani</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Meja Makan (160×80 cm)</td>
+              <td>Rp3.500.000</td>
+              <td>Rp4.800.000</td>
+              <td>Rp6.500.000</td>
+            </tr>
+            <tr>
+              <td>Kursi Makan Minimalis</td>
+              <td>Rp650.000</td>
+              <td>Rp850.000</td>
+              <td>Rp1.150.000</td>
+            </tr>
+            <tr>
+              <td>Lemari Pakaian (per m²)</td>
+              <td>Rp2.800.000</td>
+              <td>-</td>
+              <td>Rp4.200.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-block contact-box">
+        <h3>Minta Estimasi Cepat</h3>
+        <form id="quote-form">
+          <div class="form-group">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" required placeholder="Contoh: Budi Santoso">
+          </div>
+          <div class="form-group">
+            <!-- Menggunakan id="layanan" agar konsisten dengan pemanggilan getElementById di Kubu-kayu.js -->
+            <label for="layanan">Pilih Jasa</label>
+            <select id="layanan" required>
+              <option value="Custom Furnitur">Custom Furnitur</option>
+              <option value="Interior Set">Interior Set</option>
+              <option value="Restorasi & Finishing Ulang">Restorasi &amp; Finishing Ulang</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="catatan">Kebutuhan / Ukuran</label>
+            <textarea id="catatan" rows="3" required placeholder="Contoh: Meja kerja kayu jati 120x60 cm..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Kirim Permintaan</button>
+          <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Kubu Kayu. Workshop Furnitur Kayu Solid &amp; Custom Interior.</p>
+    </div>
+  </footer>
+
+  <script src="Kubu-kayu.js"></script>
+</body>
+</html>
